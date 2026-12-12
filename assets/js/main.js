@@ -59,7 +59,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!header) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    header.style.position = 'relative';
+    var computedPos = window.getComputedStyle(header).position;
+    if (computedPos === 'static') {
+      header.style.position = 'relative';
+    }
     header.style.overflow = 'hidden';
 
     Array.prototype.forEach.call(header.children, function (child) {

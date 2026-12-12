@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
   <style>
     .bornberg-pi-row {
       margin-top: 0;
@@ -105,6 +105,10 @@
     .alumni-table-wrap {
       overflow-x: auto;
       margin-top: 16px;
+      width: min(1100px, calc(100vw - 40px));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
     }
 
     .alumni-table {
@@ -113,6 +117,23 @@
       font-size: 14.5px;
       border: 1px solid #d8d5cc;
       background: #ffffff;
+    }
+
+    .alumni-table th:nth-child(1),
+    .alumni-table td:nth-child(1) {
+      width: 21%;
+      min-width: 165px;
+    }
+
+    .alumni-table th:nth-child(2),
+    .alumni-table td:nth-child(2) {
+      width: 25%;
+      min-width: 185px;
+    }
+
+    .alumni-table th:nth-child(3),
+    .alumni-table td:nth-child(3) {
+      width: 54%;
     }
 
     .alumni-table th {
@@ -316,7 +337,7 @@
 </div>
 
 <script src="data/people.js?v=10"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=3"></script>
 <script>
 (function () {
   function esc(s) {
