@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/home.css?v=3">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
 </head>
 <body>
 
@@ -78,26 +78,30 @@
           </p>
 
           <div class="about-gallery">
-            <div class="about-photo-frame" id="aboutPhotoFrame">
-              <img src="assets/images/group-niser.jpg" alt="Translational Control Research Group in front of NISER Academic Building" id="aboutMainImg">
-            </div>
-            <p class="about-photo-caption" id="aboutPhotoCaption">Translational Control Research Group at the School of Biological Sciences, NISER Bhubaneswar</p>
-            <div class="about-thumbs">
-              <button type="button" class="about-thumb active" data-src="assets/images/group-niser.jpg" data-fit="cover" data-caption="Translational Control Research Group at the School of Biological Sciences, NISER Bhubaneswar">
-                <img src="assets/images/group-niser.jpg" alt="Lab group photo">
-              </button>
-              <button type="button" class="about-thumb" data-src="assets/images/group-niser-2.jpg" data-fit="cover" data-caption="Group members on campus outside the Academic Building, NISER">
-                <img src="assets/images/group-niser-2.jpg" alt="Lab group photo 2">
-              </button>
-              <button type="button" class="about-thumb" data-src="assets/images/yeast-spotting.jpg" data-fit="cover" data-caption="Yeast serial-dilution spotting assay probing start-codon selection fidelity">
+            <div class="about-photo-frame" id="aboutSlideshow">
+              <div class="about-slide active" data-caption="Translational Control Research Group at the School of Biological Sciences, NISER Bhubaneswar">
+                <img src="assets/images/group-niser.jpg" alt="Translational Control Research Group in front of NISER Academic Building">
+              </div>
+              <div class="about-slide" data-caption="Group members on campus outside the Academic Building, NISER">
+                <img src="assets/images/group-niser-2.jpg" alt="Group members on campus outside the Academic Building, NISER">
+              </div>
+              <div class="about-slide" data-caption="Yeast serial-dilution spotting assay probing start-codon selection fidelity">
                 <img src="assets/images/yeast-spotting.jpg" alt="Yeast spotting assay">
-              </button>
-              <button type="button" class="about-thumb" data-src="assets/images/open-closed-ribosome.png" data-fit="contain" data-caption="Open (P-out) and Closed (P-in) ribosome scanning conformations modulated by eIF5-G31R and 18S C1209U">
+              </div>
+              <div class="about-slide contain-mode" data-caption="Open (P-out) and Closed (P-in) ribosome scanning conformations modulated by eIF5-G31R and 18S C1209U">
                 <img src="assets/images/open-closed-ribosome.png" alt="Ribosome open-closed model">
-              </button>
-              <button type="button" class="about-thumb" data-src="assets/images/eif2g-structure.png" data-fit="contain" data-caption="Detailed domain architecture and crystal structure of translation initiation factor eIF2gamma">
+              </div>
+              <div class="about-slide contain-mode" data-caption="Detailed domain architecture and crystal structure of translation initiation factor eIF2gamma">
                 <img src="assets/images/eif2g-structure.png" alt="Structure of eIF2gamma">
-              </button>
+              </div>
+
+              <button type="button" class="about-arrow about-prev" id="aboutPrev" aria-label="Previous image">&#8249;</button>
+              <button type="button" class="about-arrow about-next" id="aboutNext" aria-label="Next image">&#8250;</button>
+            </div>
+
+            <div class="about-caption-bar">
+              <p class="about-photo-caption" id="aboutPhotoCaption">Translational Control Research Group at the School of Biological Sciences, NISER Bhubaneswar</p>
+              <div class="about-dots" id="aboutDots" aria-label="Slideshow navigation"></div>
             </div>
           </div>
         </div>
@@ -223,26 +227,65 @@
       observer.observe(el);
     });
 
-    // About section image switcher
-    var aboutFrame = document.getElementById('aboutPhotoFrame');
-    var aboutMain = document.getElementById('aboutMainImg');
-    var aboutCap = document.getElementById('aboutPhotoCaption');
-    var aboutThumbs = document.querySelectorAll('.about-thumb');
-    if (aboutFrame && aboutMain && aboutThumbs.length) {
-      aboutThumbs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          aboutThumbs.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          aboutMain.src = btn.getAttribute('data-src');
-          aboutMain.alt = btn.getAttribute('data-caption') || '';
-          if (aboutCap) aboutCap.textContent = btn.getAttribute('data-caption') || '';
-          if (btn.getAttribute('data-fit') === 'contain') {
-            aboutFrame.classList.add('contain-mode');
-          } else {
-            aboutFrame.classList.remove('contain-mode');
-          }
+    // About section auto-advancing slideshow
+    var slides = document.querySelectorAll('#aboutSlideshow .about-slide');
+    var captionEl = document.getElementById('aboutPhotoCaption');
+    var dotsWrap = document.getElementById('aboutDots');
+    var prevBtn = document.getElementById('aboutPrev');
+    var nextBtn = document.getElementById('aboutNext');
+    if (slides.length > 0) {
+      var currentSlide = 0;
+      var slideTimer = null;
+
+      slides.forEach(function (_, idx) {
+        if (!dotsWrap) return;
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'about-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
+        dot.addEventListener('click', function () {
+          goToSlide(idx);
+          restartTimer();
         });
+        dotsWrap.appendChild(dot);
       });
+
+      function goToSlide(idx) {
+        slides[currentSlide].classList.remove('active');
+        if (dotsWrap && dotsWrap.children[currentSlide]) {
+          dotsWrap.children[currentSlide].classList.remove('active');
+        }
+        currentSlide = (idx + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        if (dotsWrap && dotsWrap.children[currentSlide]) {
+          dotsWrap.children[currentSlide].classList.add('active');
+        }
+        if (captionEl) {
+          captionEl.textContent = slides[currentSlide].getAttribute('data-caption') || '';
+        }
+      }
+
+      function restartTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(function () {
+          goToSlide(currentSlide + 1);
+        }, 4500);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          goToSlide(currentSlide - 1);
+          restartTimer();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          goToSlide(currentSlide + 1);
+          restartTimer();
+        });
+      }
+
+      restartTimer();
     }
 
     var composeForm = document.getElementById('contactComposeForm');
