@@ -115,7 +115,7 @@ window.LAB_PEOPLE = [
 window.LAB_ALUMNI = [
   {
     name: "Nikitha M. Kumaran",
-    role: "Former Lab Member, School of Biological Sciences, NISER",
+    role: "M.Sc. Student, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -126,7 +126,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Sumedha Malepati",
-    role: "Former Lab Member, School of Biological Sciences, NISER",
+    role: "M.Sc. Student, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -137,7 +137,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Shivanshi Gupta",
-    role: "Former Lab Member, School of Biological Sciences, NISER",
+    role: "M.Sc. Student, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -165,7 +165,7 @@ window.LAB_ALUMNI = [
     currentPosition: "Former Ph.D. Researcher, School of Biological Sciences, NISER Bhubaneswar",
     email: "aranydeep.gayen@niser.ac.in",
     photo: "",
-    bio: "Studied eIF2β zinc-binding domain interactions with eIF2γ and Met-tRNA[sub]i[/sub][sup]Met[/sup] recruitment in the Translational Control Research Group, NISER Bhubaneswar ([i]Biosci. Rep.[/i] 2024; [i]FEBS Lett.[/i] 2026).",
+    bio: "Studied eIF2β zinc-binding domain interactions with eIF2γ and Met-tRNA[sub]i[/sub][sup]Met[/sup] recruitment in the Translational Control Research Group, NISER Bhubaneswar.",
     quote: ""
   },
   {

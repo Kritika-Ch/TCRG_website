@@ -47,12 +47,6 @@ window.LAB_NEWS = [
     linkUrl: "https://www.nature.com/articles/s41598-022-08857-y"
   },
   {
-    date: "05/2021",
-    text: "Postdoctoral position in Translation Control advertised at NISER Bhubaneswar. See the Positions page or official recruitment advertisement for details.",
-    linkText: "Recruitment Notice (PDF)",
-    linkUrl: "https://www.niser.ac.in/notices/2021/recruitments/PDF_Advt_10052021.pdf"
-  },
-  {
     date: "2019",
     text: "Our study demonstrating that a ribosomal mutation in helix 32 of 18S rRNA alters fidelity of eukaryotic translation start site selection is published in [i]FEBS Letters[/i].",
     linkText: "PubMed",
