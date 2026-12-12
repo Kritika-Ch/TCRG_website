@@ -619,11 +619,50 @@ h5 {
 .footer {
   background: #821b22;
   color: #ffffff;
-  padding: 20px 0;
+  padding: 24px 0 20px;
   border-top: 1px solid #631319;
   font-size: 13.5px;
   text-align: center;
   margin-top: auto;
+}
+
+.footer-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.footer-logos a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  opacity: 0.94;
+  transition: opacity 0.2s ease;
+}
+
+.footer-logos a:hover {
+  opacity: 1;
+  text-decoration: none;
+}
+
+.footer-logos img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-badge {
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.footer-logo-badge img {
+  height: 46px;
+  width: 46px;
 }
 
 /* ---------- Responsive ---------- */
