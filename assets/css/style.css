@@ -346,21 +346,6 @@ h5 {
 }
 
 /* ---------- CCEM-Style Publications Page ---------- */
-.ccem-pub-banner {
-  text-align: center;
-  margin: 0 auto 32px;
-}
-
-.ccem-pub-banner img {
-  max-width: 620px;
-  width: 100%;
-  height: auto;
-  display: inline-block;
-  border: 1px solid #d8d5cc;
-  background: #ffffff;
-  padding: 8px;
-}
-
 .ccem-pub-year-group {
   margin-bottom: 28px;
 }
