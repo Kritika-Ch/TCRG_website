@@ -544,19 +544,7 @@ h5 {
 }
 
 .exp-row {
-  display: grid;
-  grid-template-columns: 208px 1fr;
-  gap: 24px;
-  align-items: start;
-  margin-bottom: 28px;
-}
-
-.exp-photo img {
-  width: 208px;
-  height: 125px;
-  object-fit: cover;
-  display: block;
-  border: 1px solid #d8d5cc;
+  margin-bottom: 24px;
 }
 
 .exp-title {
@@ -671,7 +659,6 @@ h5 {
 
   .ccem-group-photos,
   .ccem-profile-row,
-  .exp-row,
   .research-figures.two-col,
   .research-figures.one-col,
   .contact-layout,
