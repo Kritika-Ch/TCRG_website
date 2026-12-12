@@ -480,6 +480,24 @@ h5 {
   border-radius: 4px;
 }
 
+.news-photos {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.news-photos img {
+  height: 260px;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #d8d5cc;
+  border-radius: 4px;
+}
+
 /* ---------- Contact Page ---------- */
 .contact-layout {
   display: grid;

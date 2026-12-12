@@ -25,7 +25,10 @@ window.LAB_NEWS = [
   {
     date: "Oct 13, 2026",
     text: "The laboratory celebrated Binayak Mohapatra's birthday together.",
-    photo: "assets/images/binayak_bday-2.jpeg"
+    photos: [
+      "assets/images/binayak_bday-2.jpeg",
+      "assets/images/binayak_bday.jpeg"
+    ]
   },
   {
     date: "2026",

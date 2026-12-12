@@ -53,9 +53,16 @@
       if (item.linkUrl && item.linkText) {
         linkHtml = ' <a href="' + escapeHtml(item.linkUrl) + '" target="_blank" rel="noopener">' + escapeHtml(item.linkText) + '</a>';
       }
+      var photoList = Array.isArray(item.photos) ? item.photos : (item.photo ? [item.photo] : []);
       var photoHtml = '';
-      if (item.photo) {
-        photoHtml = '<div class="news-photo"><img src="' + escapeHtml(item.photo) + '" alt="Lab news photo"></div>';
+      if (photoList.length === 1) {
+        photoHtml = '<div class="news-photo"><img src="' + escapeHtml(photoList[0]) + '" alt="Lab news photo"></div>';
+      } else if (photoList.length > 1) {
+        photoHtml = '<div class="news-photos">' +
+          photoList.map(function (src) {
+            return '<img src="' + escapeHtml(src) + '" alt="Lab news photo">';
+          }).join('') +
+          '</div>';
       }
       return '<div class="item news">' +
         '<p class="date">' + escapeHtml(item.date) + '</p>' +
