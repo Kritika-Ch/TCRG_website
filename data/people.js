@@ -39,7 +39,7 @@ window.LAB_PEOPLE = [
     role: "PhD Scholar",
     email: "binayak.mohapatra@niser.ac.in",
     displayEmail: "binayak.mohapatra(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/binayak.jpg",
     initials: "BM",
     bio: "",
     selectedPapers: [
