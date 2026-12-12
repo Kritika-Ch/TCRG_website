@@ -89,16 +89,32 @@ document.addEventListener('DOMContentLoaded', function () {
     var width = 0;
     var height = 0;
     var groundY = 88;
+    var perchX = 520;
+    var perchY = 26;
     var flakes = [];
 
     function resize() {
       var rect = header.getBoundingClientRect();
       var topBar = header.querySelector('.header-top');
       var topRect = topBar ? topBar.getBoundingClientRect() : null;
+      var titleEl = header.querySelector('.brand-title');
+      var titleRect = titleEl ? titleEl.getBoundingClientRect() : null;
+      var logoEl = header.querySelector('.brand-logo-img');
+      var logoRect = logoEl ? logoEl.getBoundingClientRect() : null;
       var dpr = window.devicePixelRatio || 1;
       width = Math.max(1, Math.floor(rect.width));
       height = Math.max(1, Math.floor(rect.height));
       groundY = topRect ? Math.round(topRect.bottom - rect.top) : Math.max(40, height - 48);
+      if (titleRect && width >= 680) {
+        perchX = Math.round(titleRect.right - rect.left) - 12;
+        perchY = Math.round(titleRect.top - rect.top) + 4;
+      } else if (logoRect) {
+        perchX = Math.round(logoRect.right - rect.left) - 10;
+        perchY = Math.round(logoRect.top - rect.top) + 4;
+      } else {
+        perchX = 140;
+        perchY = 24;
+      }
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -126,17 +142,19 @@ document.addEventListener('DOMContentLoaded', function () {
       new ResizeObserver(resize).observe(header);
     }
 
-    // Tiny snowman delivers activated mRNA to a waiting ribosome (~4.5 cm from right); only the snowman melts
+    // Complete story cycle: Snowman delivers closed-loop eIF4F-mRNA -> 60S locks & translates peptide ->
+    // Sun melts snowman -> Peptide flies & perches on group title/logo -> Sunset & fresh snow reset
     var sm = {
       phase: 'walk',
       timer: 0,
       walkDur: 4.8,
-      sunInDur: 1.4,
-      meltDur: 4.0,
-      sunOutDur: 2.6,
-      snowOnlyDur: 4.2,
+      initiateDur: 2.2,
+      sunMeltDur: 4.2,
+      flySunsetDur: 3.6,
+      snowQuietDur: 2.8,
       walkPhase: 0,
-      hasDockedMRNA: false
+      hasPerchedProtein: false,
+      perchedFade: 0
     };
 
     function drawSnowball(x, y, rx, ry) {
@@ -149,88 +167,181 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.stroke();
     }
 
-    function drawRibosome(cx, baseY, scale, dockedGlow) {
+    // Closed-loop eIF4F-mRNA complex (Pab1, angled 4G scaffold, 4A/4B, 4E + steady curved mRNA loop)
+    function drawEIF4FComplex(cx, cy, scale, alpha, tilt) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt || 0);
+      ctx.scale(scale, scale);
+
+      // Steady curved mRNA loop from Pab1 -> 4E
+      ctx.strokeStyle = '#99b8ff';
+      ctx.lineWidth = 1.45;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-4, -9.5);
+      ctx.bezierCurveTo(-11, -5, -10.5, 4, -4.5, 8.5);
+      ctx.bezierCurveTo(-1, 11.5, 4.5, 10.5, 4.5, 6.5);
+      ctx.stroke();
+
+      // Diagonal eIF4G scaffold
+      ctx.save();
+      ctx.rotate(-0.62);
+      ctx.fillStyle = '#efd2e4';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 2.3, 10.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Pab1 pill holding poly(A) loop
+      ctx.fillStyle = '#b8f2ee';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 0.55;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(-7.5, -11.5, 6.2, 3.6, 1.5) : ctx.rect(-7.5, -11.5, 6.2, 3.6);
+      ctx.fill();
+      ctx.stroke();
+
+      // 4A + 4B
+      ctx.fillStyle = '#b4effc';
+      ctx.beginPath();
+      ctx.ellipse(0.6, 3.5, 2.8, 3.8, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#c4ecb0';
+      ctx.beginPath();
+      ctx.ellipse(-2.8, 1.2, 1.9, 2.6, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4E cap-binding crescent + 5' cap bead
+      ctx.fillStyle = '#f2c89b';
+      ctx.beginPath();
+      ctx.arc(5.0, 6.5, 2.5, -0.6, Math.PI + 0.5);
+      ctx.fill();
+      ctx.fillStyle = '#e05864';
+      ctx.beginPath();
+      ctx.arc(4.8, 6.2, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Waiting 40S + 60S ribosome (60S hovers higher when open, lowers smoothly on initiation)
+    function drawStoryRibosome(cx, baseY, scale, join60S, glowAmt) {
       ctx.save();
       ctx.translate(cx, baseY);
       ctx.scale(scale, scale);
 
-      // Soft warm initiation aura while translation is active
-      if (dockedGlow > 0.01) {
-        var aura = ctx.createRadialGradient(0, -10, 2, 0, -10, 22);
-        aura.addColorStop(0, 'rgba(255, 222, 130, ' + (0.34 * dockedGlow).toFixed(2) + ')');
+      if (glowAmt > 0.01) {
+        var aura = ctx.createRadialGradient(0, -10, 2, 0, -10, 23);
+        aura.addColorStop(0, 'rgba(255, 222, 130, ' + (0.36 * glowAmt).toFixed(2) + ')');
         aura.addColorStop(1, 'rgba(255, 222, 130, 0)');
         ctx.fillStyle = aura;
         ctx.beginPath();
-        ctx.arc(0, -10, 22, 0, Math.PI * 2);
+        ctx.arc(0, -10, 23, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 40S small subunit resting cleanly on ground (warm gold bean)
+      // 40S small subunit
       ctx.fillStyle = '#e4c270';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.60)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
       ctx.lineWidth = 0.72;
       ctx.beginPath();
       ctx.ellipse(0, -3.5, 7.8, 3.4, 0.04, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // 60S large subunit (teal dome above the mRNA channel)
+      // 60S large subunit lowers on join60S -> 1
+      var lift60S = (1 - join60S) * 6.5;
       ctx.fillStyle = '#5ba4b8';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
       ctx.lineWidth = 0.78;
       ctx.beginPath();
-      ctx.ellipse(0.4, -11.0, 9.6, 5.7, -0.06, 0, Math.PI * 2);
+      ctx.ellipse(0.4, -11.0 - lift60S, 9.6, 5.7, -0.06, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Subtle highlight crescent on 60S
       ctx.strokeStyle = 'rgba(220, 246, 252, 0.36)';
       ctx.lineWidth = 0.85;
       ctx.beginPath();
-      ctx.arc(-1.2, -11.7, 5.6, Math.PI * 1.1, Math.PI * 1.65);
+      ctx.arc(-1.2, -11.7 - lift60S, 5.6, Math.PI * 1.1, Math.PI * 1.65);
       ctx.stroke();
 
       ctx.restore();
     }
 
-    function drawActivatedMRNA(x, y, wavePhase, scale) {
+    // Growing peptide bead chain attached to ribosome
+    function drawPeptideGrowing(cx, baseY, growP, alpha) {
+      if (growP <= 0.02 || alpha <= 0.01) return;
       ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-
-      // Wavy golden activated mRNA strand
-      ctx.strokeStyle = '#ffd978';
-      ctx.lineWidth = 1.95;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-10.5, 0);
-      for (var dx = -9.5; dx <= 10.5; dx += 2) {
-        var dy = Math.sin(dx * 0.62 + wavePhase) * 1.8;
-        ctx.lineTo(dx, dy);
+      ctx.globalAlpha = alpha;
+      var maxBeads = 5;
+      var count = Math.ceil(growP * maxBeads);
+      for (var i = 0; i < count; i++) {
+        var beadP = Math.min(1, Math.max(0, (growP * maxBeads - i)));
+        var bx = cx + Math.sin(i * 1.1) * 2.8;
+        var by = baseY - 22 - i * 4.2;
+        ctx.beginPath();
+        ctx.arc(bx, by, 1.8 * beadP, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? '#ffd875' : '#f298a2';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+        ctx.lineWidth = 0.45;
+        ctx.stroke();
       }
-      ctx.stroke();
-
-      // 5' m7G cap bead on leading left end
-      var capY = Math.sin(-10.5 * 0.62 + wavePhase) * 1.4;
-      ctx.fillStyle = '#d94854';
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 0.65;
-      ctx.beginPath();
-      ctx.arc(-11.2, capY, 2.05, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
       ctx.restore();
     }
 
-    function drawTinySnowman(x, baseY, progressWalk, tilt, bob, melt, alpha, handCallback) {
+    // Completed folded/draped protein bead chain flying to & perching on the group title / logo!
+    function drawFoldedProtein(cx, cy, timeSec, alpha, scale) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(cx, cy);
+      ctx.scale(scale || 1, scale || 1);
+
+      var glow = 0.32 + 0.18 * Math.sin(timeSec * 3.0);
+      var halo = ctx.createRadialGradient(0, 0, 1, 0, 0, 13);
+      halo.addColorStop(0, 'rgba(255, 218, 122, ' + glow.toFixed(2) + ')');
+      halo.addColorStop(1, 'rgba(255, 218, 122, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, 0, 13, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny folded 5-bead protein chain draped cleanly
+      var pts = [[-5.5, 1.2], [-2.5, -2.0], [0.8, 0.5], [3.6, -2.4], [6.4, 1.0]];
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+
+      for (var j = 0; j < pts.length; j++) {
+        ctx.beginPath();
+        ctx.arc(pts[j][0], pts[j][1], 1.85, 0, Math.PI * 2);
+        ctx.fillStyle = j % 2 === 0 ? '#ffd875' : '#f298a2';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 0.45;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawTinySnowman(x, baseY, progressWalk, tilt, bob, melt, alpha, waveAmt, snowCover, handCallback) {
       if (alpha <= 0.01) return;
       var em = melt * melt * (3 - 2 * melt);
 
       ctx.save();
       ctx.globalAlpha = alpha;
 
-      // Snow puddle forming during melt
       if (em > 0.02) {
         ctx.beginPath();
         ctx.ellipse(x, baseY - 1.1, 4.5 + em * 10.5, 1.0 + em * 1.5, 0, 0, Math.PI * 2);
@@ -256,17 +367,23 @@ document.addEventListener('DOMContentLoaded', function () {
         drawSnowball(x, y2, r2 * (1 + em * 0.75), r2 * Math.max(0.12, 1 - em * 0.88));
       }
 
-      var handX = x - 9.0;
-      var handY = (y2 - 2.3) * (1 - em) + (baseY - 4.4) * em;
+      var handX = x - 9.4;
+      var handY = (y2 - 2.6) * (1 - em) + (baseY - 4.4) * em;
       if (em < 0.75) {
         var armAlpha = 1 - em / 0.75;
+        var waveY = waveAmt ? Math.sin(waveAmt) * 2.5 : 0;
         var armWave = Math.sin(progressWalk) * 1.2 * (1 - em);
         ctx.strokeStyle = 'rgba(205, 185, 165, ' + (0.88 * armAlpha).toFixed(2) + ')';
         ctx.lineWidth = 1.05;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(x - 3.2, y2 - 0.5);
-        ctx.lineTo(handX + 1.5, handY + 1.2);
+        if (waveAmt) {
+          ctx.moveTo(x - 3.2, y2 - 0.5);
+          ctx.lineTo(x - 7.5, y2 - 5.2 + waveY);
+        } else {
+          ctx.moveTo(x - 3.2, y2 - 0.5);
+          ctx.lineTo(handX + 1.5, handY + 1.2);
+        }
         ctx.moveTo(x + 3.3, y2 - 0.6);
         ctx.lineTo(x + 6.9, y2 - 1.8 - armWave);
         ctx.stroke();
@@ -310,10 +427,11 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fill();
       }
 
-      var hatY = y3 - 2.9 * (1 - em * 0.8) + em * 0.5;
+      var hatTip = waveAmt ? Math.max(0, Math.sin(waveAmt)) * 2.2 : 0;
+      var hatY = y3 - 2.9 * (1 - em * 0.8) + em * 0.5 - hatTip;
       ctx.save();
       ctx.translate(x + em * 1.6, hatY);
-      ctx.rotate(em * 0.42);
+      ctx.rotate(em * 0.42 - hatTip * 0.08);
       ctx.fillStyle = '#121417';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
       ctx.lineWidth = 0.6;
@@ -329,10 +447,17 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.fillRect(-2.7, -1.7, 5.4, 1.0);
       ctx.restore();
 
-      ctx.restore(); // undo snowman sway
+      if (snowCover > 0.01) {
+        ctx.beginPath();
+        ctx.ellipse(x, baseY - 1.4, 16 * snowCover, 2.4 * snowCover, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.65 * (1 - snowCover * 0.6)).toFixed(2) + ')';
+        ctx.fill();
+      }
+
+      ctx.restore();
 
       if (handCallback) {
-        handCallback(handX, handY, em);
+        handCallback(handX, handY);
       }
 
       ctx.restore();
@@ -341,12 +466,11 @@ document.addEventListener('DOMContentLoaded', function () {
     function drawSun(sunAmt, timeSec) {
       if (sunAmt <= 0.01) return;
       var sx = width - 48;
-      var sy = 26 - (1 - sunAmt) * 18;
+      var sy = 26 - (1 - sunAmt) * 20;
 
       ctx.save();
       ctx.globalAlpha = sunAmt;
 
-      // Option B: Warm golden-amber glow spreading softly across the right side of the header
       var wash = ctx.createLinearGradient(width * 0.35, 0, width, groundY);
       wash.addColorStop(0, 'rgba(255, 198, 92, 0)');
       wash.addColorStop(0.55, 'rgba(255, 194, 88, ' + (0.09 * sunAmt).toFixed(3) + ')');
@@ -405,31 +529,47 @@ document.addEventListener('DOMContentLoaded', function () {
         var walkDist = width >= 620 ? 155 : Math.max(68, Math.round(width * 0.24));
         var startX = width + 14;
         var stopX = width - walkDist;
-        var riboX = stopX - 30;
-        var riboScale = 1.38;
-        var mrnaScale = 1.28;
-        var cleftY = groundY - 9.4;
+        var riboX = stopX - 32;
+        var riboScale = 1.34;
+        var cleftY = groundY - 8.5;
+
+        var join60S = 0;
+        var glowAmt = 0;
+        var pepGrow = 0;
+        var pepAlpha = 0;
 
         if (sm.phase === 'walk') {
           snowAmt = 1;
           sunAmt = 0;
-        } else if (sm.phase === 'sunIn') {
-          var ps = Math.min(1, sm.timer / sm.sunInDur);
-          sunAmt = ps;
-          snowAmt = 1 - ps;
-        } else if (sm.phase === 'melt') {
-          sunAmt = 1;
-          snowAmt = 0;
-        } else if (sm.phase === 'sunOut') {
-          var po = Math.min(1, sm.timer / sm.sunOutDur);
-          sunAmt = Math.max(0, 1 - Math.max(0, (po - 0.35) / 0.65));
-          snowAmt = Math.max(0, (po - 0.45) / 0.55);
-        } else if (sm.phase === 'snowOnly') {
+          join60S = 0;
+        } else if (sm.phase === 'initiate') {
+          var pi = Math.min(1, sm.timer / sm.initiateDur);
+          join60S = Math.min(1, Math.max(0, (pi - 0.25) / 0.55));
+          glowAmt = join60S;
+          pepGrow = Math.max(0, (pi - 0.6) / 0.4) * 0.35;
+          pepAlpha = pepGrow > 0 ? 1 : 0;
+          sunAmt = Math.max(0, (pi - 0.5) / 0.5) * 0.45;
+          snowAmt = 1 - sunAmt * 0.7;
+        } else if (sm.phase === 'sunMelt') {
+          var pm = Math.min(1, sm.timer / sm.sunMeltDur);
+          sunAmt = 0.45 + Math.min(1, pm * 2.2) * 0.55;
+          snowAmt = Math.max(0, 0.3 - pm * 1.2);
+          join60S = 1;
+          glowAmt = 0.75 + 0.25 * Math.sin(now / 260);
+          pepGrow = 0.35 + pm * 0.65;
+          pepAlpha = 1;
+        } else if (sm.phase === 'flySunset') {
+          var ps = Math.min(1, sm.timer / sm.flySunsetDur);
+          sunAmt = Math.max(0, 1 - ps * 1.15);
+          snowAmt = Math.min(1, Math.max(0, (ps - 0.25) / 0.75));
+          join60S = 1 - Math.min(1, Math.max(0, (ps - 0.45) / 0.45));
+          glowAmt = Math.max(0, 1 - ps * 1.4);
+        } else if (sm.phase === 'snowQuiet') {
           sunAmt = 0;
           snowAmt = 1;
+          join60S = 0;
         }
 
-        // Draw warm sun & glow behind snow and elements
         drawSun(sunAmt, now / 1000);
 
         for (var i = 0; i < flakes.length; i++) {
@@ -453,71 +593,77 @@ document.addEventListener('DOMContentLoaded', function () {
           }
         }
 
-        // Ribosome stays permanently on the website
-        var dockedGlow = sm.hasDockedMRNA ? (0.45 + 0.15 * Math.sin(now / 320)) : 0;
-        if (sm.phase === 'sunIn') {
-          dockedGlow = Math.max(dockedGlow, Math.min(1, sm.timer / sm.sunInDur));
-        } else if (sm.phase === 'melt') {
-          dockedGlow = 0.72 + 0.25 * Math.sin(now / 260);
-        }
-        drawRibosome(riboX, groundY, riboScale, dockedGlow);
+        // Permanent ribosome + growing polypeptide during active translation
+        drawStoryRibosome(riboX, groundY, riboScale, join60S, glowAmt);
+        drawPeptideGrowing(riboX, groundY, pepGrow, pepAlpha);
 
-        // Once docked, activated mRNA also stays permanently on the ribosome
-        if (sm.hasDockedMRNA) {
-          drawActivatedMRNA(riboX, cleftY, now / 240, mrnaScale);
+        // If a previous cycle already perched a protein on the title/logo, keep it softly gleaming!
+        if (sm.hasPerchedProtein && sm.perchedFade > 0.01) {
+          if (sm.phase === 'sunMelt' && sm.timer > 2.5) {
+            sm.perchedFade = Math.max(0, sm.perchedFade - dt * 0.8);
+          }
+          drawFoldedProtein(perchX, perchY, now / 1000, sm.perchedFade, 1);
         }
 
         if (sm.phase === 'walk') {
           var p = Math.min(1, sm.timer / sm.walkDur);
           var easedP = p < 0.82 ? p / 0.82 * 0.88 : 0.88 + 0.12 * (1 - Math.pow(1 - (p - 0.82) / 0.18, 2));
-          var x = startX + (stopX - startX) * easedP;
           sm.walkPhase += dt * 7.2;
           var strideFade = p > 0.85 ? (1 - p) / 0.15 : 1;
           var bob = Math.abs(Math.sin(sm.walkPhase)) * 1.4 * strideFade;
           var tilt = Math.sin(sm.walkPhase) * 0.08 * strideFade;
-          drawTinySnowman(x, groundY, sm.walkPhase, tilt, bob, 0, 1, function (hx, hy) {
-            drawActivatedMRNA(hx - 6, hy, now / 180, mrnaScale);
+          drawTinySnowman(startX + (stopX - startX) * easedP, groundY, sm.walkPhase, tilt, bob, 0, 1, 0, 0, function (hx, hy) {
+            drawEIF4FComplex(hx - 4, hy - 2, 0.95, 1, -0.05);
           });
 
           if (p >= 1) {
-            sm.phase = 'sunIn';
+            sm.phase = 'initiate';
             sm.timer = 0;
           }
-        } else if (sm.phase === 'sunIn') {
-          var pIn = Math.min(1, sm.timer / sm.sunInDur);
-          var handOff = Math.min(1, pIn * 1.3);
-          drawTinySnowman(stopX, groundY, 0, -0.05 * handOff, 0, 0, 1, function (hx, hy) {
-            if (!sm.hasDockedMRNA || handOff < 0.99) {
-              var mx = (hx - 6) + (riboX - (hx - 6)) * handOff;
-              var my = hy + (cleftY - hy) * handOff;
-              drawActivatedMRNA(mx, my, now / 180, mrnaScale);
-            }
+        } else if (sm.phase === 'initiate') {
+          var pIn = Math.min(1, sm.timer / sm.initiateDur);
+          var handOff = Math.min(1, pIn * 1.7);
+          drawTinySnowman(stopX, groundY, 0, -0.04 * (1 - handOff), 0, 0, 1, pIn > 0.55 ? (pIn - 0.55) * 14 : 0, 0, function (hx, hy) {
+            var mx = (hx - 4) + (riboX - (hx - 4)) * handOff;
+            var my = (hy - 2) + (cleftY - (hy - 2)) * handOff;
+            drawEIF4FComplex(mx, my, 0.95 - 0.1 * handOff, 1, -0.05 * (1 - handOff));
           });
 
           if (pIn >= 1) {
-            sm.hasDockedMRNA = true;
-            sm.phase = 'melt';
+            sm.phase = 'sunMelt';
             sm.timer = 0;
           }
-        } else if (sm.phase === 'melt') {
-          var pMelt = Math.min(1, sm.timer / sm.meltDur);
-          drawTinySnowman(stopX, groundY, 0, 0, 0, pMelt, 1, null);
+        } else if (sm.phase === 'sunMelt') {
+          var pMelt = Math.min(1, sm.timer / sm.sunMeltDur);
+          drawEIF4FComplex(riboX, cleftY, 0.85, 1, 0);
+          drawTinySnowman(stopX, groundY, 0, 0, 0, pMelt, 1, pMelt < 0.28 ? 6 + pMelt * 25 : 0, 0, null);
 
           if (pMelt >= 1) {
-            sm.phase = 'sunOut';
+            sm.phase = 'flySunset';
             sm.timer = 0;
           }
-        } else if (sm.phase === 'sunOut') {
-          var pOut = Math.min(1, sm.timer / sm.sunOutDur);
-          var fadeAlpha = pOut < 0.45 ? 1 : Math.max(0, 1 - (pOut - 0.45) / 0.55);
-          drawTinySnowman(stopX, groundY, 0, 0, 0, 1, fadeAlpha, null);
+        } else if (sm.phase === 'flySunset') {
+          var pS = Math.min(1, sm.timer / sm.flySunsetDur);
+          var fadeMRNA = Math.max(0, 1 - Math.max(0, (pS - 0.3) / 0.5));
+          var fadePuddle = Math.max(0, 1 - Math.max(0, (pS - 0.45) / 0.55));
+          drawEIF4FComplex(riboX, cleftY, 0.85, fadeMRNA, 0);
+          drawTinySnowman(stopX, groundY, 0, 0, 0, 1, fadePuddle, 0, Math.min(1, pS * 1.4), null);
 
-          if (pOut >= 1) {
-            sm.phase = 'snowOnly';
+          // Finished folded protein flies smoothly in a parabolic arc to perch on group title / logo!
+          var flyT = Math.min(1, pS / 0.72);
+          var eFly = flyT < 0.5 ? 2 * flyT * flyT : 1 - Math.pow(-2 * flyT + 2, 2) / 2;
+          var px = riboX + (perchX - riboX) * eFly;
+          var py = (groundY - 30) + (perchY - (groundY - 30)) * eFly - Math.sin(flyT * Math.PI) * 16;
+          drawFoldedProtein(px, py, now / 1000, 1, 1);
+
+          if (pS >= 1) {
+            sm.hasPerchedProtein = true;
+            sm.perchedFade = 1;
+            sm.phase = 'snowQuiet';
             sm.timer = 0;
           }
-        } else if (sm.phase === 'snowOnly') {
-          if (sm.timer >= sm.snowOnlyDur) {
+        } else if (sm.phase === 'snowQuiet') {
+          if (sm.timer >= sm.snowQuietDur) {
             sm.phase = 'walk';
             sm.timer = 0;
             sm.walkPhase = 0;
@@ -528,5 +674,162 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     window.requestAnimationFrame(step);
+  })();
+
+  // ---------- Option 4: Cursor Gentle Drift Molecular Background Across All Pages ----------
+  (function initMarginMolecularDrift() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function loadSprite(src) {
+      var im = new Image();
+      im.src = src;
+      return im;
+    }
+
+    var spriteList = [
+      loadSprite('assets/images/logo-parts/margin-trna-ink.png'),         // 0: tRNA
+      loadSprite('assets/images/logo-parts/margin-trna-oxblood.png'),     // 1
+      loadSprite('assets/images/logo-parts/margin-ribosome-ink.png'),     // 2: 80S Ribosome
+      loadSprite('assets/images/logo-parts/margin-ribosome-oxblood.png'), // 3
+      loadSprite('assets/images/logo-parts/margin-polysome-ink.png'),     // 4: Polysome peaks
+      loadSprite('assets/images/logo-parts/margin-polysome-oxblood.png'), // 5
+      loadSprite('assets/images/logo-parts/margin-if1-ink.png'),          // 6: IF1
+      loadSprite('assets/images/logo-parts/margin-if1-oxblood.png'),      // 7
+      loadSprite('assets/images/logo-parts/margin-aif1a-ink.png'),        // 8: aIF1A
+      loadSprite('assets/images/logo-parts/margin-aif1a-oxblood.png'),    // 9
+      loadSprite('assets/images/logo-parts/margin-aif2-ink.png'),         // 10: aIF2 heterotrimer
+      loadSprite('assets/images/logo-parts/margin-aif2-oxblood.png'),     // 11
+      loadSprite('assets/images/logo-parts/margin-sub30s-ink.png'),       // 12: 30S/40S subunit
+      loadSprite('assets/images/logo-parts/margin-sub30s-oxblood.png')    // 13
+    ];
+
+    var bgCanvas = document.createElement('canvas');
+    bgCanvas.setAttribute('aria-hidden', 'true');
+    bgCanvas.style.position = 'fixed';
+    bgCanvas.style.top = '0';
+    bgCanvas.style.left = '0';
+    bgCanvas.style.width = '100%';
+    bgCanvas.style.height = '100%';
+    bgCanvas.style.pointerEvents = 'none';
+    bgCanvas.style.zIndex = '1';
+    document.body.insertBefore(bgCanvas, document.body.firstChild);
+
+    var bgCtx = bgCanvas.getContext('2d');
+    if (!bgCtx) return;
+
+    var w = 0;
+    var h = 0;
+    var mouse = { x: -9999, y: -9999 };
+    window.addEventListener('mousemove', function (e) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', function () {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    function resizeBg() {
+      var dpr = window.devicePixelRatio || 1;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      bgCanvas.width = Math.floor(w * dpr);
+      bgCanvas.height = Math.floor(h * dpr);
+      bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+
+    function drawSprite(img, cx, cy, targetH, rot, alpha) {
+      if (!img || !img.complete || !img.naturalWidth || alpha <= 0.004) return;
+      var tw = (img.naturalWidth / img.naturalHeight) * targetH;
+      bgCtx.save();
+      bgCtx.globalAlpha = alpha;
+      bgCtx.translate(cx, cy);
+      bgCtx.rotate(rot);
+      bgCtx.drawImage(img, -tw / 2, -targetH / 2, tw, targetH);
+      bgCtx.restore();
+    }
+
+    // Scattered document-height molecular models across outer white gutters
+    var driftPool = [
+      { sp: 1,  side: 'left',  gx: 0.36, dy: 210,  spd: 0.16, sz: 74, rot: -0.10, al: 0.15, ph: 0.2 },
+      { sp: 10, side: 'right', gx: 0.42, dy: 250,  spd: 0.20, sz: 84, rot:  0.10, al: 0.15, ph: 1.1 },
+      { sp: 7,  side: 'left',  gx: 0.70, dy: 400,  spd: 0.12, sz: 54, rot:  0.16, al: 0.14, ph: 2.0 },
+      { sp: 12, side: 'right', gx: 0.70, dy: 440,  spd: 0.24, sz: 62, rot: -0.06, al: 0.14, ph: 0.7 },
+      { sp: 13, side: 'left',  gx: 0.32, dy: 630,  spd: 0.18, sz: 64, rot:  0.08, al: 0.15, ph: 1.8 },
+      { sp: 3,  side: 'right', gx: 0.36, dy: 680,  spd: 0.22, sz: 88, rot:  0.09, al: 0.15, ph: 2.6 },
+      { sp: 8,  side: 'left',  gx: 0.64, dy: 840,  spd: 0.15, sz: 52, rot: -0.14, al: 0.14, ph: 0.9 },
+      { sp: 5,  side: 'right', gx: 0.66, dy: 890,  spd: 0.19, sz: 44, rot:  0.04, al: 0.15, ph: 1.5 },
+      { sp: 0,  side: 'left',  gx: 0.34, dy: 1060, spd: 0.21, sz: 72, rot:  0.12, al: 0.14, ph: 2.3 },
+      { sp: 9,  side: 'right', gx: 0.40, dy: 1110, spd: 0.14, sz: 54, rot:  0.12, al: 0.15, ph: 0.4 },
+      { sp: 11, side: 'left',  gx: 0.66, dy: 1290, spd: 0.17, sz: 80, rot: -0.10, al: 0.15, ph: 1.3 },
+      { sp: 2,  side: 'right', gx: 0.60, dy: 1340, spd: 0.23, sz: 84, rot: -0.08, al: 0.14, ph: 2.8 },
+      { sp: 4,  side: 'left',  gx: 0.42, dy: 1510, spd: 0.20, sz: 44, rot: -0.04, al: 0.14, ph: 0.6 },
+      { sp: 6,  side: 'right', gx: 0.38, dy: 1560, spd: 0.16, sz: 54, rot:  0.14, al: 0.14, ph: 1.9 },
+      { sp: 1,  side: 'left',  gx: 0.35, dy: 1760, spd: 0.22, sz: 68, rot: -0.12, al: 0.14, ph: 2.4 },
+      { sp: 10, side: 'right', gx: 0.46, dy: 1810, spd: 0.18, sz: 80, rot:  0.08, al: 0.14, ph: 1.0 }
+    ];
+
+    var repel = driftPool.map(function () { return { dx: 0, dy: 0, boost: 0 }; });
+    var t = 0;
+    var last = null;
+
+    function bgTick(now) {
+      if (last === null) last = now;
+      var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+
+      if (!document.hidden) {
+        t += dt;
+        bgCtx.clearRect(0, 0, w, h);
+
+        var hostBox = document.querySelector('.content .container') || document.querySelector('.section');
+        var cRect = hostBox ? hostBox.getBoundingClientRect() : { left: Math.max(0, (w - 960) / 2), right: Math.min(w, (w + 960) / 2) };
+        var leftW = cRect.left;
+        var rightX = cRect.right;
+        var rightW = w - rightX;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+
+        if (leftW >= 42 || rightW >= 42) {
+          driftPool.forEach(function (d, idx) {
+            var cx;
+            if (d.side === 'left') {
+              if (leftW < 42) return;
+              cx = Math.max(30, leftW * d.gx);
+            } else {
+              if (rightW < 42) return;
+              cx = rightX + Math.min(rightW - 30, rightW * d.gx);
+            }
+
+            var sy = d.dy - scrollY * (1 - d.spd) + Math.sin(t * 0.65 + d.ph) * 9;
+            var rp = repel[idx];
+            var distX = cx - mouse.x;
+            var distY = sy - mouse.y;
+            var dist = Math.sqrt(distX * distX + distY * distY);
+            var tx = 0, ty = 0, tb = 0;
+            if (dist < 135 && dist > 1) {
+              var s = 1 - dist / 135;
+              tx = (distX / dist) * 22 * s;
+              ty = (distY / dist) * 22 * s;
+              tb = 0.15 * s;
+            }
+            rp.dx += (tx - rp.dx) * Math.min(1, dt * 6);
+            rp.dy += (ty - rp.dy) * Math.min(1, dt * 6);
+            rp.boost += (tb - rp.boost) * Math.min(1, dt * 6);
+            cx += rp.dx;
+            sy += rp.dy;
+
+            if (sy > -100 && sy < h + 100) {
+              var rot = d.rot + Math.sin(t * 0.35 + d.ph) * 0.05 + scrollY * 0.0002;
+              drawSprite(spriteList[d.sp], cx, sy, d.sz, rot, d.al + rp.boost);
+            }
+          });
+        }
+      }
+      window.requestAnimationFrame(bgTick);
+    }
+
+    window.requestAnimationFrame(bgTick);
   })();
 });

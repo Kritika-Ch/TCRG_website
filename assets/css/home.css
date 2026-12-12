@@ -210,6 +210,7 @@ h1, h2, h3, h4, h5 {
   min-height: 470px;
   max-height: 680px;
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,6 +289,8 @@ h1, h2, h3, h4, h5 {
 
 /* ---------- Generic Sections ---------- */
 .section {
+  position: relative;
+  z-index: 2;
   padding: 68px 20px;
   max-width: 980px;
   margin: 0 auto;
@@ -891,6 +894,8 @@ h1, h2, h3, h4, h5 {
 
 /* ---------- Footer ---------- */
 .footer {
+  position: relative;
+  z-index: 4;
   background: var(--accent);
   border-top: 1px solid var(--accent-dark);
   color: #ffffff;
