@@ -467,6 +467,19 @@ h5 {
   margin-bottom: 4px;
 }
 
+.news-photo {
+  margin-top: 12px;
+}
+
+.news-photo img {
+  max-width: 460px;
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #d8d5cc;
+  border-radius: 4px;
+}
+
 /* ---------- Contact Page ---------- */
 .contact-layout {
   display: grid;

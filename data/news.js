@@ -4,7 +4,7 @@
 // HOW TO ADD A NEWS ITEM (no coding needed!):
 // 1. Copy one { ... }, block below.
 // 2. Paste it right at the TOP of the list (newest first).
-// 3. Edit the "date", "text", and optional "linkText" / "linkUrl".
+// 3. Edit the "date", "text", and optional "linkText" / "linkUrl" / "photo".
 //    Use [i]text[/i] for italics (like journal or gene names),
 //    [sup]text[/sup] for superscripts (like G31R), and [sub]text[/sub] for subscripts.
 // 4. Save / Commit changes. The top 3 items appear automatically on the Home page,
@@ -12,6 +12,11 @@
 // ============================================================================
 
 window.LAB_NEWS = [
+  {
+    date: "Oct 13, 2026",
+    text: "Binayak Mohapatra successfully delivered his Ph.D. pre-synopsis seminar at the School of Biological Sciences, NISER Bhubaneswar.",
+    photo: "" // Add e.g. "assets/images/binayak-seminar.jpg" when ready
+  },
   {
     date: "2026",
     text: "Binayak's study showing that high-affinity Met-tRNA[sub]i[/sub][sup]Met[/sup] interaction with the eIF2γ subunit rescues defective eIF2β[sup]S264Y[/sup]:eIF2γ ternary complex assembly is accepted in [i]FEBS Letters[/i]."

@@ -53,9 +53,14 @@
       if (item.linkUrl && item.linkText) {
         linkHtml = ' <a href="' + escapeHtml(item.linkUrl) + '" target="_blank" rel="noopener">' + escapeHtml(item.linkText) + '</a>';
       }
+      var photoHtml = '';
+      if (item.photo) {
+        photoHtml = '<div class="news-photo"><img src="' + escapeHtml(item.photo) + '" alt="Lab news photo"></div>';
+      }
       return '<div class="item news">' +
         '<p class="date">' + escapeHtml(item.date) + '</p>' +
         '<p>' + formatSci(item.text) + linkHtml + '</p>' +
+        photoHtml +
         '</div>';
     }).join('');
   }
