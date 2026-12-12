@@ -225,8 +225,8 @@ h5 {
 
 .navbar ul li {
   text-transform: uppercase;
-  letter-spacing: 1.1px;
-  font-size: 13px;
+  letter-spacing: 0.9px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 48px;
   margin: 0;
@@ -241,7 +241,7 @@ h5 {
 
 .navbar ul li a {
   color: #f3f3f3;
-  padding: 0 13px;
+  padding: 0 10px;
   display: block;
   text-decoration: none;
 }
