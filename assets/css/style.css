@@ -116,6 +116,11 @@ h3 {
   margin-bottom: 12px;
 }
 
+.content h2,
+.content h3 {
+  color: #821b22;
+}
+
 h5 {
   font-size: 21px;
   line-height: 1.3;
@@ -377,6 +382,11 @@ h5 {
   margin-bottom: 22px;
 }
 
+.research-block p > strong:first-child,
+#positions-page-content p > strong:first-child {
+  color: #821b22;
+}
+
 .research-questions {
   width: 100%;
   margin: 14px 0 28px;
@@ -494,7 +504,7 @@ h5 {
 }
 
 .course-item strong {
-  color: #111111;
+  color: #821b22;
 }
 
 .quote-excerpt {
