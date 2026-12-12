@@ -19,7 +19,7 @@ window.LAB_PI = {
   title: "Principal Investigator · Associate Professor",
   email: "pankaj@niser.ac.in",
   displayEmail: "pankaj(at)niser.ac.in",
-  photo: "assets/images/pankaj.jpg",
+  photo: "assets/images/pankaj.png",
   niserUrl: "https://www.niser.ac.in/profile/pankaj",
   orcidId: "0000-0002-6590-7071",
   orcidUrl: "https://orcid.org/0000-0002-6590-7071",
@@ -51,7 +51,7 @@ window.LAB_PEOPLE = [
     role: "PhD Scholar",
     email: "tanaya.kole@niser.ac.in",
     displayEmail: "tanaya.kole(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/tanaya.png",
     initials: "TK",
     bio: "",
     selectedPapers: [
@@ -85,7 +85,7 @@ window.LAB_PEOPLE = [
     role: "M.Sc. Student",
     email: "anabellantony.biju@niser.ac.in",
     displayEmail: "anabellantony.biju(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/anabell.png",
     initials: "AB",
     bio: "",
     selectedPapers: []
@@ -95,7 +95,7 @@ window.LAB_PEOPLE = [
     role: "M.Sc. Student",
     email: "nandini.pal@niser.ac.in",
     displayEmail: "nandini.pal(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/nandini.png",
     initials: "NP",
     bio: "",
     selectedPapers: []
