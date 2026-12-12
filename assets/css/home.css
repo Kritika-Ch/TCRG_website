@@ -349,28 +349,7 @@ h1, h2, h3, h4, h5 {
   transform: translateY(0);
 }
 
-/* ---------- About Section (Bornberg Lab Two-Column Layout) ---------- */
-.about-section {
-  padding: 72px 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-}
-
-.about-layout {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 36px;
-  align-items: start;
-}
-
-.about-label h2 {
-  font-family: 'Cardo', Georgia, serif;
-  font-size: 2rem;
-  font-weight: 400;
-  color: #111111;
-  margin-top: 2px;
-}
-
+/* ---------- About Section (Centered Section Matching Homepage Rhythm) ---------- */
 .about-body p {
   text-align: justify;
   color: #262626;
@@ -392,7 +371,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .about-gallery {
-  margin-top: 1.6rem;
+  max-width: 694px;
+  margin: 1.8rem auto 0;
 }
 
 .about-photo-frame {
@@ -907,11 +887,6 @@ h1, h2, h3, h4, h5 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
   .alumni-member {
     grid-template-columns: 1fr;
     gap: 0.2rem;
