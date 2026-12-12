@@ -65,7 +65,7 @@ window.LAB_PEOPLE = [
     role: "PhD Scholar",
     email: "aakhil.kumar@niser.ac.in",
     displayEmail: "aakhil.kumar(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/akhil.png",
     initials: "AK",
     bio: "",
     selectedPapers: []
@@ -75,7 +75,7 @@ window.LAB_PEOPLE = [
     role: "PhD Scholar",
     email: "soumya.mazumdar@niser.ac.in",
     displayEmail: "soumya.mazumdar(at)niser.ac.in",
-    photo: "",
+    photo: "assets/images/soumya.png",
     initials: "SM",
     bio: "",
     selectedPapers: []
