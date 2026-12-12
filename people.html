@@ -6,12 +6,327 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Translational Control Research Group &raquo; People</title>
   <meta name="keywords" content="Dr Pankaj Alone, Translational Control Research Group, TCRG, Lab Members, PhD Scholars, Alumni, NISER, Bhubaneswar">
-  <meta name="description" content="Principal Investigator, PhD scholars, and past members of the Translational Control Research Group at NISER Bhubaneswar.">
+  <meta name="description" content="Principal Investigator, current researchers, and alumni of the Translational Control Research Group at NISER Bhubaneswar.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=22">
+  <style>
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 18px;
+    }
+
+    .members-pi-row {
+      margin-top: 0;
+      margin-bottom: 36px;
+    }
+
+    .member-card {
+      background: #ffffff;
+      border: 1px solid #e2dfd7;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .member-card:hover,
+    .member-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(18, 20, 23, 0.08);
+      border-color: #cfcbc1;
+      outline: none;
+    }
+
+    .member-card-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #efede8;
+      overflow: hidden;
+      border-bottom: 1px solid #ece9e1;
+      flex-shrink: 0;
+    }
+
+    .member-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .member-card-initials {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cardo', Georgia, serif;
+      font-size: 46px;
+      color: #821b22;
+      background: #efede8;
+    }
+
+    .member-card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .member-card-name {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #821b22;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .member-card-role {
+      font-weight: 700;
+      font-size: 13px;
+      color: #111111;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .member-card-email {
+      font-size: 12.5px;
+      color: #111111;
+      word-break: break-word;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .member-card-email a {
+      color: #821b22;
+    }
+
+    .member-card-bio {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #111111;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .member-card-expand {
+      margin-top: auto;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #821b22;
+      letter-spacing: 0.1px;
+    }
+
+    /* Alumni table */
+    .alumni-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      width: min(1100px, calc(100vw - 40px));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .alumni-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      border: 1px solid #d8d5cc;
+      background: #ffffff;
+    }
+
+    .alumni-table th:nth-child(1),
+    .alumni-table td:nth-child(1) {
+      width: 21%;
+      min-width: 165px;
+    }
+
+    .alumni-table th:nth-child(2),
+    .alumni-table td:nth-child(2) {
+      width: 25%;
+      min-width: 185px;
+    }
+
+    .alumni-table th:nth-child(3),
+    .alumni-table td:nth-child(3) {
+      width: 54%;
+    }
+
+    .alumni-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f5f3ee;
+      color: #111111;
+      font-weight: 700;
+      border-bottom: 1px solid #d8d5cc;
+    }
+
+    .alumni-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e9e6df;
+      color: #111111;
+      vertical-align: top;
+    }
+
+    .alumni-table tbody tr:nth-child(even) {
+      background: #faf9f6;
+    }
+
+    .alumni-name-link {
+      font-weight: 700;
+      color: #821b22;
+    }
+
+    /* Click-to-expand modal */
+    .person-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 20, 23, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .person-modal-backdrop.open {
+      display: flex;
+    }
+
+    .person-modal {
+      background: #ffffff;
+      border: 1px solid #d8d5cc;
+      border-radius: 6px;
+      max-width: 680px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    .person-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      color: #111111;
+    }
+
+    .person-modal-grid {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .person-modal-photo img,
+    .person-modal-ph {
+      width: 190px;
+      height: auto;
+      border: 1px solid #d8d5cc;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .person-modal-ph {
+      height: 190px;
+      background: #efede8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cardo', Georgia, serif;
+      font-size: 36px;
+      color: #821b22;
+    }
+
+    @media (max-width: 960px) {
+      .alumni-table-wrap {
+        width: 100%;
+        position: static;
+        left: auto;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .alumni-table-wrap {
+        overflow: visible;
+      }
+      .alumni-table thead {
+        display: none;
+      }
+      .alumni-table,
+      .alumni-table tbody,
+      .alumni-table tr,
+      .alumni-table td {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .alumni-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid #e9e6df;
+      }
+      .alumni-table td {
+        border: none;
+        padding: 2px 0;
+        word-break: break-word;
+      }
+      .alumni-table td:nth-child(2) {
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .members-grid {
+        grid-template-columns: minmax(0, 340px);
+        justify-content: center;
+        gap: 18px;
+      }
+      .person-modal {
+        padding: 20px;
+      }
+      .person-modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .person-modal-photo img,
+      .person-modal-ph {
+        width: 155px;
+        margin: 0 auto;
+      }
+      .person-modal-ph {
+        height: 155px;
+      }
+    }
+  </style>
 </head>
 <body>
 <div class="wrapper">
@@ -37,7 +352,6 @@
           <li><a href="research.html">Research</a></li>
           <li><a href="pi.html">PI</a></li>
           <li class="current-menu-item"><a href="people.html" aria-current="page">People</a></li>
-          <li><a href="people2.html">People 2</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="news.html">News</a></li>
           <li><a href="courses.html">Courses</a></li>
@@ -51,23 +365,30 @@
   <div class="content">
     <div class="container">
       <div class="ccem-people-intro">
-        <div id="ccem-people-lead"></div>
+        <p>The research group is led by <a href="#pi-section">Dr. Pankaj V. Alone</a>.</p>
       </div>
 
-      <!-- PI Profile -->
-      <div id="people-pi-block" class="ccem-profile-row"></div>
+      <div class="members-pi-row" id="pi-section">
+        <div class="members-grid" id="people-pi-grid"></div>
+      </div>
+
+      <h2>Current Members</h2>
+      <div class="members-grid" id="people-members-grid"></div>
 
       <hr class="ccem-section-rule">
-
-      <!-- Current Students -->
-      <h2>Current Students</h2>
-      <div id="people-members-list"></div>
-
-      <hr class="ccem-section-rule">
-
-      <!-- Alumni -->
       <h2>Alumni</h2>
-      <div id="alumni-page-list"></div>
+      <div class="alumni-table-wrap">
+        <table class="alumni-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role / Period</th>
+              <th>Current Position &amp; Contact</th>
+            </tr>
+          </thead>
+          <tbody id="people-alumni-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
@@ -89,8 +410,148 @@
   </footer>
 
 </div>
+
+<div class="person-modal-backdrop" id="personModalBackdrop" role="dialog" aria-modal="true">
+  <div class="person-modal">
+    <button type="button" class="person-modal-close" id="personModalClose" aria-label="Close">&times;</button>
+    <div id="personModalContent"></div>
+  </div>
+</div>
+
 <script src="data/people.js?v=10"></script>
-<script src="assets/js/render.js?v=12"></script>
 <script src="assets/js/main.js?v=7"></script>
+<script>
+(function () {
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(s) {
+    return esc(s)
+      .replace(/\[i\](.*?)\[\/i\]/g, '<em>$1</em>')
+      .replace(/\[sup\](.*?)\[\/sup\]/g, '<sup>$1</sup>')
+      .replace(/\[sub\](.*?)\[\/sub\]/g, '<sub>$1</sub>');
+  }
+  function initials(name, explicit) {
+    if (explicit) return esc(explicit);
+    var p = String(name || '').trim().split(/\s+/);
+    return p.length > 1 ? esc((p[0][0] + p[p.length - 1][0]).toUpperCase()) : esc(p[0].slice(0, 2).toUpperCase());
+  }
+
+  function makeCard(person, roleText, bioPreviewHtml, hasExpandableBio, onClick) {
+    var card = document.createElement('article');
+    card.className = 'member-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    var photoHtml = person.photo
+      ? '<img src="' + esc(person.photo) + '" alt="' + esc(person.name) + '">'
+      : '<div class="member-card-initials">' + initials(person.name, person.initials) + '</div>';
+
+    var emailHtml = person.email
+      ? '<div class="member-card-email"><a href="mailto:' + esc(person.email) + '">' + esc(person.email) + '</a></div>'
+      : '';
+
+    var bioHtml = bioPreviewHtml
+      ? '<div class="member-card-bio">' + bioPreviewHtml + '</div>'
+      : '';
+
+    var expandHint = hasExpandableBio
+      ? '<div class="member-card-expand">Read more &rarr;</div>'
+      : '<div class="member-card-expand">View profile &rarr;</div>';
+
+    card.innerHTML =
+      '<div class="member-card-photo">' + photoHtml + '</div>' +
+      '<div class="member-card-body">' +
+        '<div class="member-card-name">' + esc(person.name) + '</div>' +
+        '<div class="member-card-role">' + esc(roleText) + '</div>' +
+        emailHtml +
+        bioHtml +
+        expandHint +
+      '</div>';
+
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.closest('a')) return;
+      onClick();
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onClick();
+      }
+    });
+
+    return card;
+  }
+
+  var backdrop = document.getElementById('personModalBackdrop');
+  var modalBody = document.getElementById('personModalContent');
+  function openModal(person, roleText, extraHtml) {
+    var media = person.photo
+      ? '<div class="person-modal-photo"><img src="' + esc(person.photo) + '" alt="' + esc(person.name) + '"></div>'
+      : '<div class="person-modal-ph">' + initials(person.name, person.initials) + '</div>';
+    var emailLine = person.email ? '<p>Email: <a href="mailto:' + esc(person.email) + '">' + esc(person.email) + '</a></p>' : '';
+    modalBody.innerHTML = '<div class="person-modal-grid">' + media + '<div>' +
+      '<h5 style="color:#821b22;font-family:Inter,sans-serif;font-weight:700;font-size:20px;margin-bottom:4px;">' + esc(person.name) + '</h5>' +
+      '<p style="font-weight:700;color:#111111;margin-bottom:12px;">' + esc(roleText) + '</p>' +
+      emailLine + extraHtml + '</div></div>';
+    backdrop.classList.add('open');
+  }
+  document.getElementById('personModalClose').addEventListener('click', function () { backdrop.classList.remove('open'); });
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) backdrop.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') backdrop.classList.remove('open'); });
+
+  if (window.LAB_PI) {
+    var pi = window.LAB_PI;
+    var piBios = (pi.bioParagraphs || []).map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
+    var piPreview = pi.bioParagraphs && pi.bioParagraphs.length ? fmt(pi.bioParagraphs[0]) : '';
+    document.getElementById('people-pi-grid').appendChild(
+      makeCard(pi, pi.title + ', School of Biological Sciences, NISER', piPreview, true, function () {
+        openModal(pi, pi.title + ', School of Biological Sciences, NISER', piBios);
+      })
+    );
+  }
+
+  if (window.LAB_PEOPLE) {
+    var grid = document.getElementById('people-members-grid');
+    window.LAB_PEOPLE.forEach(function (m) {
+      var bioPreview = m.bio ? fmt(m.bio) : '';
+      var card = makeCard(m, m.role + ', School of Biological Sciences, NISER', bioPreview, Boolean(m.bio), function () {
+        var fullBio = m.bio ? '<p>' + fmt(m.bio) + '</p>' : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
+        openModal(m, m.role + ', School of Biological Sciences, NISER', fullBio);
+      });
+
+      if (String(m.name || '').toLowerCase().indexOf('tanaya') !== -1) {
+        var wrap = document.createElement('div');
+        wrap.style.position = 'relative';
+        wrap.style.width = '100%';
+        wrap.setAttribute('data-harry-box', '1');
+        wrap.appendChild(card);
+        grid.appendChild(wrap);
+        if (window.attachHarryToBox) {
+          window.attachHarryToBox(wrap);
+        }
+      } else {
+        grid.appendChild(card);
+      }
+    });
+  }
+
+  if (window.LAB_ALUMNI) {
+    var tbody = document.getElementById('people-alumni-tbody');
+    tbody.innerHTML = window.LAB_ALUMNI.map(function (a) {
+      var posParts = [];
+      if (a.currentPosition) posParts.push(esc(a.currentPosition));
+      if (a.email) posParts.push('<a href="mailto:' + esc(a.email) + '">' + esc(a.email) + '</a>');
+      return '<tr>' +
+        '<td><span class="alumni-name-link">' + esc(a.name) + '</span></td>' +
+        '<td>' + esc(a.role) + (a.period ? ' (' + esc(a.period) + ')' : '') + '</td>' +
+        '<td>' + (posParts.join(' &middot; ') || '') + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+})();
+</script>
 </body>
 </html>
