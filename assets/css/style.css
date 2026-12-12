@@ -573,7 +573,8 @@ h5 {
 }
 
 .exp-desc {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 400;
   color: #111111;
   font-size: 15px;
   line-height: 1.6;
