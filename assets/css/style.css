@@ -323,16 +323,16 @@ h5 {
   max-width: 100%;
   height: auto;
   display: block;
-  border: 2px solid #821b22;
-  border-radius: 8px;
+  border: 1px solid #d8d5cc;
+  border-radius: 4px;
 }
 
 .ccem-profile-placeholder {
   width: 200px;
   height: 200px;
   background: #efede8;
-  border: 2px solid #821b22;
-  border-radius: 8px;
+  border: 1px solid #d8d5cc;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
