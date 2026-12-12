@@ -182,12 +182,16 @@
       var email = a.email
         ? '<p>Email: <a href="mailto:' + escapeHtml(a.email) + '">' + escapeHtml(a.email) + '</a></p>'
         : '';
+      var roleLine = escapeHtml(a.role) +
+        (a.detailPeriod ? ' (' + escapeHtml(a.detailPeriod) + ')' : '') +
+        (a.currentPosition ? ', ' + escapeHtml(a.currentPosition) : '');
+      var bioHtml = a.bio ? '<p>' + formatSci(a.bio) + '</p>' : '';
       return '<div class="ccem-profile-row">' +
         '<div class="ccem-profile-photo">' + photo + '</div>' +
         '<div class="ccem-profile-body">' +
         '<h5>' + escapeHtml(a.name) + '</h5>' +
-        '<p class="role-line">' + escapeHtml(a.role) + (a.detailPeriod ? ' (' + escapeHtml(a.detailPeriod) + ')' : '') + ' &mdash; ' + escapeHtml(a.currentPosition) + '</p>' +
-        '<p>' + formatSci(a.bio) + '</p>' +
+        '<p class="role-line">' + roleLine + '</p>' +
+        bioHtml +
         quote +
         email +
         '</div></div>';

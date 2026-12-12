@@ -114,6 +114,39 @@ window.LAB_PEOPLE = [
 
 window.LAB_ALUMNI = [
   {
+    name: "Nikitha M. Kumaran",
+    role: "Former Lab Member, SBS, NISER",
+    period: "",
+    detailPeriod: "",
+    currentPosition: "",
+    email: "nikitha.mkumaran@niser.ac.in",
+    photo: "",
+    bio: "",
+    quote: ""
+  },
+  {
+    name: "Sumedha Malepati",
+    role: "Former Lab Member, SBS, NISER",
+    period: "",
+    detailPeriod: "",
+    currentPosition: "",
+    email: "sumedha.malepati@niser.ac.in",
+    photo: "",
+    bio: "",
+    quote: ""
+  },
+  {
+    name: "Shivanshi Gupta",
+    role: "Former Lab Member, SBS, NISER",
+    period: "",
+    detailPeriod: "",
+    currentPosition: "",
+    email: "shivanshi.gupta@niser.ac.in",
+    photo: "",
+    bio: "",
+    quote: ""
+  },
+  {
     name: "Dr. Anup Kumar Ram",
     role: "Ph.D. Scholar",
     period: "joined July 2014",
