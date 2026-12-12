@@ -265,8 +265,14 @@ h5 {
 
 /* ---------- CCEM-Style People Page ---------- */
 .ccem-people-intro {
-  max-width: 780px;
-  margin: 0 auto 32px;
+  text-align: center;
+  font-size: 17px;
+  color: #333333;
+  margin: -10px auto 32px;
+}
+
+.ccem-people-intro p {
+  margin-bottom: 0;
 }
 
 .ccem-group-photos {
@@ -338,7 +344,7 @@ h5 {
   font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.1px;
-  color: #111111;
+  color: #821b22;
   margin-bottom: 4px;
 }
 

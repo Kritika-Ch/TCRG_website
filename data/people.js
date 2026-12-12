@@ -105,7 +105,7 @@ window.LAB_PEOPLE = [
     role: "M.Sc. Student",
     email: "",
     displayEmail: "",
-    photo: "",
+    photo: "assets/images/kritika.jpeg",
     initials: "KC",
     bio: "M.Sc. student in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
     selectedPapers: []

@@ -113,8 +113,7 @@
   function renderPeoplePage() {
     var leadEl = document.getElementById('ccem-people-lead');
     if (leadEl && window.LAB_PI) {
-      leadEl.innerHTML = '<p>The research group is led by:</p>' +
-        '<p><a href="#pankaj">' + escapeHtml(window.LAB_PI.name) + '</a></p>';
+      leadEl.innerHTML = '<p>The research group is led by <a href="#pankaj">' + escapeHtml(window.LAB_PI.name) + '</a>.</p>';
     }
 
     var dirEl = document.getElementById('ccem-members-directory');
