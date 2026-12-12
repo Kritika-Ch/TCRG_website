@@ -107,7 +107,9 @@ window.LAB_PEOPLE = [
     displayEmail: "kritika.chauhan(at)niser.ac.in",
     photo: "assets/images/kritika.jpeg",
     initials: "KC",
-    bio: "",
+    bioParagraphs: [
+      "I am a fourth-year (seventh semester) Integrated Master’s student in Life Sciences at NISER. My interest is in how molecular machines acquire new functions and elaborate over evolutionary time, and in tracing how their sequences and structures were shaped as lineages diverged across the domains of life. This leads me to ask how much of that change was driven by selection and how much was historical contingency. My master’s thesis examines the evolution and divergence of an initiator-tRNA-binding protein in translation initiation, using phylogenetic and structural approaches to follow how a protein with a shared ancestor settled into distinct roles."
+    ],
     selectedPapers: []
   }
 ];

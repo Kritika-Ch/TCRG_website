@@ -418,7 +418,7 @@
   </div>
 </div>
 
-<script src="data/people.js?v=10"></script>
+<script src="data/people.js?v=11"></script>
 <script src="assets/js/main.js?v=8"></script>
 <script>
 (function () {
@@ -516,9 +516,14 @@
   if (window.LAB_PEOPLE) {
     var grid = document.getElementById('people-members-grid');
     window.LAB_PEOPLE.forEach(function (m) {
-      var bioPreview = m.bio ? fmt(m.bio) : '';
-      var card = makeCard(m, m.role + ', School of Biological Sciences, NISER', bioPreview, Boolean(m.bio), function () {
-        var fullBio = m.bio ? '<p>' + fmt(m.bio) + '</p>' : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
+      var paras = (m.bioParagraphs && m.bioParagraphs.length)
+        ? m.bioParagraphs
+        : (m.bio ? [m.bio] : []);
+      var bioPreview = paras.length ? fmt(paras[0]) : '';
+      var card = makeCard(m, m.role + ', School of Biological Sciences, NISER', bioPreview, paras.length > 0, function () {
+        var fullBio = paras.length
+          ? paras.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('')
+          : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
         openModal(m, m.role + ', School of Biological Sciences, NISER', fullBio);
       });
       grid.appendChild(card);
