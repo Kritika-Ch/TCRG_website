@@ -92,8 +92,8 @@ window.LAB_PUBLICATIONS = [
     doi: "10.1038/s41598-022-08857-y",
     url: "https://www.nature.com/articles/s41598-022-08857-y",
     summary: "Proteomic profiling of the eIF5[sup]G31R[/sup] mutant reveals global protein abundance changes associated with non-AUG initiation fidelity loss, inducing oxidative stress and DNA damage responses.",
-    figure: "assets/images/open-closed-ribosome.png",
-    figureCaption: "Transition between scanning-conducive open (P[sub]OUT[/sub]) and scanning-arrested closed (P[sub]IN[/sub]) states modulated by eIF5[sup]G31R[/sup] and 18S[sup]C1209U[/sup].",
+    figure: "",
+    figureCaption: "",
     showOnHome: true
   },
   {
