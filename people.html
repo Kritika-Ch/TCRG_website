@@ -419,7 +419,7 @@
 </div>
 
 <script src="data/people.js?v=10"></script>
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=8"></script>
 <script>
 (function () {
   function esc(s) {
@@ -521,20 +521,7 @@
         var fullBio = m.bio ? '<p>' + fmt(m.bio) + '</p>' : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
         openModal(m, m.role + ', School of Biological Sciences, NISER', fullBio);
       });
-
-      if (String(m.name || '').toLowerCase().indexOf('tanaya') !== -1) {
-        var wrap = document.createElement('div');
-        wrap.style.position = 'relative';
-        wrap.style.width = '100%';
-        wrap.setAttribute('data-harry-box', '1');
-        wrap.appendChild(card);
-        grid.appendChild(wrap);
-        if (window.attachHarryToBox) {
-          window.attachHarryToBox(wrap);
-        }
-      } else {
-        grid.appendChild(card);
-      }
+      grid.appendChild(card);
     });
   }
 
