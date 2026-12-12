@@ -19,12 +19,12 @@ window.LAB_NEWS = [
   },
   {
     date: "Oct 13, 2026",
-    text: "Binayak Mohapatra successfully delivered his Ph.D. pre-synopsis seminar at the School of Biological Sciences, NISER Bhubaneswar.",
+    text: "Binayak successfully delivered his Ph.D. pre-synopsis seminar at the School of Biological Sciences, NISER Bhubaneswar.",
     photo: "assets/images/binayak_pre-synopsis.jpeg"
   },
   {
     date: "Oct 13, 2026",
-    text: "The laboratory celebrated Binayak Mohapatra's birthday together.",
+    text: "The laboratory celebrated Binayak's birthday together.",
     photos: [
       "assets/images/binayak_bday-2.jpeg",
       "assets/images/binayak_bday.jpeg"
