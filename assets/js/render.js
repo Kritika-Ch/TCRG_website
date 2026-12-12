@@ -202,7 +202,7 @@
       var meta = '<strong>' + escapeHtml(p.journal) + '</strong>' +
         (p.details ? ', ' + escapeHtml(p.details) : '') + ', ' + escapeHtml(p.year);
       if (p.doi) {
-        meta += ' &mdash; DOI: <a href="https://doi.org/' + escapeHtml(p.doi) + '" target="_blank" rel="noopener">' + escapeHtml(p.doi) + '</a>';
+        meta += ', DOI: <a href="https://doi.org/' + escapeHtml(p.doi) + '" target="_blank" rel="noopener">' + escapeHtml(p.doi) + '</a>';
       }
       var titleHtml = p.url
         ? '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener">' + formatSci(p.title) + '</a>'

@@ -9,7 +9,7 @@
     Page ground   : #f9f9f9 (warm alabaster)
     Paper         : #ffffff
     Text          : #111111
-    Muted         : #636363
+    Secondary     : #111111
     Rule / Border : #d8d5cc
 */
 
@@ -267,7 +267,7 @@ h5 {
 .ccem-people-intro {
   text-align: center;
   font-size: 17px;
-  color: #333333;
+  color: #111111;
   margin: -10px auto 32px;
 }
 
@@ -336,7 +336,7 @@ h5 {
   justify-content: center;
   font-family: 'Cardo', Georgia, serif;
   font-size: 32px;
-  color: #555555;
+  color: #111111;
 }
 
 .ccem-profile-body h5 {
@@ -435,7 +435,7 @@ h5 {
   margin-bottom: 12px;
   font-size: 14.5px;
   line-height: 21px;
-  color: #444444;
+  color: #111111;
 }
 
 .descriprion .pub-links,
@@ -457,7 +457,7 @@ h5 {
 }
 
 .news.item .date, .news .item .date {
-  color: #636363;
+  color: #111111;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 12.5px;
@@ -502,7 +502,7 @@ h5 {
   margin-bottom: 2px;
   display: block;
   font-size: 12px;
-  color: #636363;
+  color: #111111;
   text-transform: uppercase;
   letter-spacing: 0.9px;
   font-weight: 600;
@@ -522,7 +522,7 @@ h5 {
   border-left: 2px solid #821b22;
   padding: 6px 0 6px 16px;
   margin: 12px 0 14px;
-  color: #4a4a4a;
+  color: #111111;
   font-style: italic;
   font-size: 15px;
   line-height: 1.65;
@@ -566,13 +566,13 @@ h5 {
 
 .exp-title span {
   font-weight: 600;
-  color: #333333;
+  color: #111111;
   margin-left: 4px;
 }
 
 .exp-desc {
   font-style: italic;
-  color: #333333;
+  color: #111111;
   font-size: 15px;
   line-height: 1.6;
   margin-bottom: 0;

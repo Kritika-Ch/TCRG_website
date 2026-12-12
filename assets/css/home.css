@@ -7,7 +7,7 @@
      Page ground   : #ffffff (uniform white paper)
      Paper         : #ffffff
      Text          : #111111
-     Muted         : #636363
+     Muted         : #111111
      Hairline rule : #d8d5cc
 ========================================================= */
 
@@ -20,7 +20,7 @@
   --paper: #ffffff;
   --alabaster: #f9f9f9;
   --rule: #d8d5cc;
-  --muted: #636363;
+  --muted: #111111;
 }
 
 * {
@@ -326,7 +326,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .stat-label {
-  color: #2c2c2c;
+  color: #111111;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -352,7 +352,7 @@ h1, h2, h3, h4, h5 {
 /* ---------- About Section (Centered Section Matching Homepage Rhythm) ---------- */
 .about-body p {
   text-align: justify;
-  color: #262626;
+  color: #111111;
   font-size: 1rem;
   line-height: 1.75;
   margin-bottom: 1.15rem;
@@ -573,7 +573,7 @@ h1, h2, h3, h4, h5 {
   margin-bottom: 12px;
   font-family: 'Cardo', Georgia, serif;
   font-size: 1.9rem;
-  color: #555555;
+  color: #111111;
 }
 
 .member-card p {
@@ -603,7 +603,7 @@ h1, h2, h3, h4, h5 {
 
 .member-email {
   font-size: 0.83rem;
-  color: #7a7a7a;
+  color: #111111;
   margin-top: 4px;
 }
 
@@ -659,7 +659,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .alumni-now {
-  color: #2c2c2c;
+  color: #111111;
   font-size: 0.92rem;
 }
 
@@ -718,7 +718,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .publication-authors {
-  color: #4a4a4a;
+  color: #111111;
   margin-bottom: 0.45rem;
   font-size: 0.93rem;
 }
@@ -840,7 +840,7 @@ h1, h2, h3, h4, h5 {
   border-bottom: 1px solid #eceae4;
   font-size: 0.95rem;
   line-height: 1.65;
-  color: #2c2c2c;
+  color: #111111;
 }
 
 .contact-details strong {
@@ -855,7 +855,7 @@ h1, h2, h3, h4, h5 {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #333333;
+  color: #111111;
   margin-bottom: 4px;
 }
 
