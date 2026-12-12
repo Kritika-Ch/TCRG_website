@@ -333,6 +333,15 @@ h5 {
   color: #555555;
 }
 
+.ccem-profile-body h5 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
 .ccem-profile-body .role-line {
   color: #636363;
   font-size: 15px;

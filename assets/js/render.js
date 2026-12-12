@@ -114,7 +114,7 @@
     var leadEl = document.getElementById('ccem-people-lead');
     if (leadEl && window.LAB_PI) {
       leadEl.innerHTML = '<p>The research group is led by:</p>' +
-        '<p><a href="#pankaj">' + escapeHtml(window.LAB_PI.name) + '</a>, Associate Professor, School of Biological Sciences, NISER Bhubaneswar.</p>';
+        '<p><a href="#pankaj">' + escapeHtml(window.LAB_PI.name) + '</a></p>';
     }
 
     var dirEl = document.getElementById('ccem-members-directory');
@@ -138,31 +138,12 @@
       var bios = (pi.bioParagraphs || []).map(function (p) {
         return '<p>' + formatSci(p) + '</p>';
       }).join('');
-      var profileLinks = ['<a href="pi.html">Academic Qualifications &amp; Experience</a>'];
-      if (pi.niserUrl) {
-        profileLinks.push('<a href="' + escapeHtml(pi.niserUrl) + '" target="_blank" rel="noopener">NISER Profile</a>');
-      }
-      if (pi.orcidUrl && pi.orcidId) {
-        profileLinks.push('<a href="' + escapeHtml(pi.orcidUrl) + '" target="_blank" rel="noopener">ORCID (' + escapeHtml(pi.orcidId) + ')</a>');
-      }
-      if (pi.scholarUrl) {
-        profileLinks.push('<a href="' + escapeHtml(pi.scholarUrl) + '" target="_blank" rel="noopener">Google Scholar</a>');
-      }
-      if (pi.irinsId) {
-        profileLinks.push('<a href="https://niser.irins.org/profile/' + escapeHtml(pi.irinsId) + '" target="_blank" rel="noopener">IRINS (' + escapeHtml(pi.irinsId) + ')</a>');
-      } else if (pi.irinsUrl) {
-        profileLinks.push('<a href="' + escapeHtml(pi.irinsUrl) + '" target="_blank" rel="noopener">IRINS</a>');
-      }
-      if (pi.pubmedUrl) {
-        profileLinks.push('<a href="' + escapeHtml(pi.pubmedUrl) + '" target="_blank" rel="noopener">PubMed</a>');
-      }
       piEl.innerHTML =
         '<div class="ccem-profile-photo"><img src="' + escapeHtml(pi.photo) + '" alt="' + escapeHtml(pi.name) + '"></div>' +
         '<div class="ccem-profile-body">' +
         '<h5 id="pankaj">' + escapeHtml(pi.shortName || pi.name) + '</h5>' +
-        '<p class="role-line"><a href="pi.html">' + escapeHtml(pi.title || pi.role) + ', School of Biological Sciences, NISER</a></p>' +
+        '<p class="role-line">' + escapeHtml(pi.title || pi.role) + ', School of Biological Sciences, NISER</p>' +
         bios +
-        '<p>' + profileLinks.join(' &middot; ') + '</p>' +
         '</div>';
     }
 

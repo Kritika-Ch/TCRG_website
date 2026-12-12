@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 <div class="wrapper">
@@ -51,31 +51,24 @@
     <div class="container">
       <h1 class="centered-title">People</h1>
 
-      <!-- CCEM-style top summary & 2-column group photos -->
       <div class="ccem-people-intro">
         <div id="ccem-people-lead"></div>
-
-        <div class="ccem-group-photos">
-          <figure>
-            <img src="assets/images/group-niser.jpg" alt="Translational Control Research Group group in front of NISER Academic Building">
-          </figure>
-          <figure>
-            <img src="assets/images/group-niser-2.jpg" alt="Translational Control Research Group members at NISER campus">
-          </figure>
-        </div>
-
-        <p>Ph.D. scholars and M.Sc. students:</p>
-        <ul class="ccem-directory-list" id="ccem-members-directory"></ul>
-
-        <p>Alumni &amp; former members:</p>
-        <ul class="ccem-directory-list" id="ccem-alumni-directory"></ul>
       </div>
+
+      <!-- PI Profile -->
+      <div id="people-pi-block" class="ccem-profile-row"></div>
 
       <hr class="ccem-section-rule">
 
-      <!-- CCEM-style 2-column member profiles -->
-      <div id="people-pi-block" class="ccem-profile-row"></div>
+      <!-- Current Students -->
+      <h2>Current Students</h2>
       <div id="people-members-list"></div>
+
+      <hr class="ccem-section-rule">
+
+      <!-- Past Members / Alumni -->
+      <h2>Past Members / Alumni</h2>
+      <div id="alumni-page-list"></div>
     </div>
   </div>
 
@@ -87,7 +80,7 @@
 
 </div>
 <script src="data/people.js?v=2"></script>
-<script src="assets/js/render.js?v=2"></script>
+<script src="assets/js/render.js?v=3"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
