@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/home.css?v=12">
+  <link rel="stylesheet" href="assets/css/home.css?v=13">
 </head>
 <body>
 
@@ -271,6 +271,25 @@
           goToSlide(currentSlide + 1);
           restartTimer();
         });
+      }
+
+      var slideshowFrame = document.getElementById('aboutSlideshow');
+      if (slideshowFrame) {
+        var touchStartX = null;
+        slideshowFrame.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+          }
+        }, { passive: true });
+        slideshowFrame.addEventListener('touchend', function (e) {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 36) {
+            goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+            restartTimer();
+          }
+        }, { passive: true });
       }
 
       restartTimer();

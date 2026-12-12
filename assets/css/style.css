@@ -675,7 +675,7 @@ h5 {
 }
 
 /* ---------- Responsive ---------- */
-@media all and (max-width: 900px) {
+@media all and (max-width: 980px) {
   .brand-title {
     font-size: 1.45rem;
   }
@@ -699,33 +699,67 @@ h5 {
     line-height: 34px;
     margin: 2px 4px;
   }
+
+  .ccem-profile-row {
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+  }
+
+  .contact-layout {
+    gap: 24px;
+  }
+
+  .contact-map-box iframe {
+    min-height: 400px;
+  }
 }
 
 @media all and (max-width: 680px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
   h1 {
-    font-size: 34px;
-    margin-top: 32px;
-    margin-bottom: 22px;
+    font-size: 30px;
+    margin-top: 26px;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 25px;
+    margin-top: 26px;
+    margin-bottom: 14px;
   }
 
   .header-top {
-    padding: 14px 0;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 10px;
+    min-width: 0;
   }
 
   .brand-title {
-    font-size: 1.12rem;
+    font-size: 1.02rem;
   }
 
   .brand-logo-img {
-    height: 40px;
+    height: 38px;
   }
 
   .brand-divider {
-    height: 28px;
+    height: 26px;
   }
 
   .nav-toggle {
     display: inline-block;
+    flex-shrink: 0;
   }
 
   .navbar .nav-menu {
@@ -737,12 +771,18 @@ h5 {
 
   .navbar .nav-menu.open {
     display: flex;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 
   .navbar ul li {
     text-align: center;
     line-height: 38px;
     margin: 0;
+  }
+
+  .ccem-people-intro {
+    margin: 28px auto 24px;
   }
 
   .ccem-group-photos,
@@ -756,14 +796,48 @@ h5 {
 
   .ccem-profile-row {
     gap: 16px;
+    margin-bottom: 34px;
+  }
+
+  .ccem-profile-photo img,
+  .ccem-profile-placeholder {
+    width: 160px;
+  }
+
+  .ccem-profile-placeholder {
+    height: 160px;
+  }
+
+  .news-photos img {
+    width: 100%;
+    height: auto;
   }
 
   .contact-map-box iframe {
-    height: 340px;
-    min-height: 340px;
+    height: 300px;
+    min-height: 280px;
   }
 
   .content {
     padding-bottom: 36px;
+  }
+
+  .footer-logos {
+    gap: 18px;
+  }
+
+  .footer-logos img {
+    height: 40px;
+  }
+
+  .footer-logo-badge img {
+    height: 36px;
+    width: 36px;
+  }
+}
+
+@media all and (max-width: 420px) {
+  .brand-title {
+    font-size: 0.94rem;
   }
 }
