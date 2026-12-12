@@ -13,6 +13,34 @@
 
 window.LAB_NEWS = [
   {
+    date: "2026",
+    text: "Binayak's study showing that high-affinity Met-tRNA[sub]i[/sub][sup]Met[/sup] interaction with the eIF2γ subunit rescues defective eIF2β[sup]S264Y[/sup]:eIF2γ ternary complex assembly is accepted in [i]FEBS Letters[/i]."
+  },
+  {
+    date: "2026",
+    text: "Tanaya's study on mRNA Tethered Ribosome Interactome Profiling (mTRIP) for identifying trans-acting factors on ribosome-bound mRNA in yeast is accepted in [i]Methods in Enzymology[/i].",
+    linkText: "View chapter",
+    linkUrl: "https://doi.org/10.1016/bs.mie.2026.09.013"
+  },
+  {
+    date: "2026",
+    text: "Our methodological chapter with Charles Antony and Tanaya Kole on suppressor mutation screening to study RNA-protein interactions in translation initiation is published in [i]Methods in Enzymology[/i].",
+    linkText: "View chapter",
+    linkUrl: "https://doi.org/10.1016/bs.mie.2026.06.009"
+  },
+  {
+    date: "2025",
+    text: "Anup Kumar Ram and Tanaya Kole's study showing distinct sequence-context sensitivities of fidelity-defective eIF5 and eIF2β mutants in UUG start codon recognition is published in [i]Biochemical Genetics[/i].",
+    linkText: "Read article",
+    linkUrl: "https://doi.org/10.1007/s10528-025-11312-y"
+  },
+  {
+    date: "2024",
+    text: "Aranyadeep's study showing that the eIF2β zinc-binding domain interacts with eIF2γ via the guanine nucleotide-binding interface to promote Met-tRNA[sub]i[/sub][sup]Met[/sup] binding is published in [i]Bioscience Reports[/i].",
+    linkText: "Read article",
+    linkUrl: "https://doi.org/10.1042/BSR20240438"
+  },
+  {
     date: "2022",
     text: "Our proteomics study showing altered proteome, oxidative stress, and DNA damage in the translation initiation fidelity-defective eIF5[sup]G31R[/sup] mutant is published in [i]Scientific Reports[/i].",
     linkText: "Read article",
