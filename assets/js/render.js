@@ -155,12 +155,6 @@
         var emailHtml = m.email
           ? '<p>Email: <a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + '</a></p>'
           : '';
-        var pubsHtml = '';
-        if (m.selectedPapers && m.selectedPapers.length > 0) {
-          pubsHtml = '<p>Selected publications:</p><ul>' +
-            m.selectedPapers.map(function (p) { return '<li>' + formatSci(p) + '</li>'; }).join('') +
-            '</ul>';
-        }
         return '<div class="ccem-profile-row">' +
           '<div class="ccem-profile-photo">' + photo + '</div>' +
           '<div class="ccem-profile-body">' +
@@ -168,7 +162,6 @@
           '<p class="role-line">' + escapeHtml(m.role) + ', School of Biological Sciences, NISER</p>' +
           '<p>' + formatSci(m.bio) + '</p>' +
           emailHtml +
-          pubsHtml +
           '</div></div>';
       }).join('');
     }
