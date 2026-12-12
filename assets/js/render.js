@@ -152,6 +152,7 @@
         var photo = m.photo
           ? '<img src="' + escapeHtml(m.photo) + '" alt="' + escapeHtml(m.name) + '">'
           : '<div class="ccem-profile-placeholder">' + getInitials(m.name, m.initials) + '</div>';
+        var bioHtml = m.bio ? '<p>' + formatSci(m.bio) + '</p>' : '';
         var emailHtml = m.email
           ? '<p>Email: <a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + '</a></p>'
           : '';
@@ -159,8 +160,8 @@
           '<div class="ccem-profile-photo">' + photo + '</div>' +
           '<div class="ccem-profile-body">' +
           '<h5 id="member-' + idx + '">' + escapeHtml(m.name) + '</h5>' +
-          '<p class="role-line">' + escapeHtml(m.role) + ', School of Biological Sciences, NISER</p>' +
-          '<p>' + formatSci(m.bio) + '</p>' +
+          '<p class="role-line">' + escapeHtml(m.role) + ', SBS, NISER</p>' +
+          bioHtml +
           emailHtml +
           '</div></div>';
       }).join('');

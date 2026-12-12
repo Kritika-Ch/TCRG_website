@@ -41,7 +41,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "BM",
-    bio: "Ph.D. scholar in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar, studying eIF2γ:eIF2β interaction mechanisms and Met-tRNA[sub]i[/sub][sup]Met[/sup] ternary complex formation.",
+    bio: "",
     selectedPapers: [
       "Mohapatra, B., Priyadarshini, A., Panda, P.P., Gayen, A., Kole, T., Chowdary, T.K., and Alone, P.V. High-affinity Met-tRNA[sub]i[/sub][sup]Met[/sup] interaction with the eIF2γ subunit rescues defective eIF2β[sup]S264Y[/sup]:eIF2γ interaction to form a ternary complex. [i]FEBS Lett.[/i] 2026 (In press)."
     ]
@@ -53,7 +53,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "TK",
-    bio: "Ph.D. scholar in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar, investigating trans-acting factors on ribosome-bound mRNA (mTRIP) and sequence context sensitivity in non-AUG translation initiation.",
+    bio: "",
     selectedPapers: [
       "Kole, T., and Alone, P.V. mRNA Tethered Ribosome Interactome Profiling (mTRIP): A method for identifying trans-acting factors on ribosome-bound mRNA in yeast. [i]Methods Enzymol.[/i] 2026 (In press).",
       "Antony, A.C., Kole, T., and Alone, P.V. Suppressor mutation screening to understand the molecular mechanisms of the RNA-protein interaction in translation initiation. [i]Methods Enzymol.[/i] 2026.",
@@ -67,7 +67,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "AK",
-    bio: "Ph.D. scholar in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
+    bio: "",
     selectedPapers: []
   },
   {
@@ -77,7 +77,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "SM",
-    bio: "Ph.D. scholar in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
+    bio: "",
     selectedPapers: []
   },
   {
@@ -87,7 +87,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "AB",
-    bio: "M.Sc. student in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
+    bio: "",
     selectedPapers: []
   },
   {
@@ -97,7 +97,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "",
     initials: "NP",
-    bio: "M.Sc. student in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
+    bio: "",
     selectedPapers: []
   },
   {
@@ -107,7 +107,7 @@ window.LAB_PEOPLE = [
     displayEmail: "",
     photo: "assets/images/kritika.jpeg",
     initials: "KC",
-    bio: "M.Sc. student in the Translational Control Research Group, School of Biological Sciences, NISER Bhubaneswar.",
+    bio: "",
     selectedPapers: []
   }
 ];
