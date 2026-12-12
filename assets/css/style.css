@@ -171,10 +171,11 @@ h5 {
 }
 
 .brand-title {
-  font-family: 'Cardo', Georgia, serif;
-  font-size: 20px;
+  font-family: 'Cardo', Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
   font-weight: 400;
-  letter-spacing: 0.4px;
+  letter-spacing: 0;
+  line-height: 1.15;
   color: #ffffff;
 }
 
@@ -599,6 +600,10 @@ h5 {
 
 /* ---------- Responsive ---------- */
 @media all and (max-width: 900px) {
+  .brand-title {
+    font-size: 1.45rem;
+  }
+
   .header-affil {
     display: none;
   }
@@ -632,7 +637,7 @@ h5 {
   }
 
   .brand-title {
-    font-size: 16px;
+    font-size: 1.12rem;
   }
 
   .brand-logo-img {
