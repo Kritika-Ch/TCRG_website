@@ -160,7 +160,7 @@
           '<div class="ccem-profile-photo">' + photo + '</div>' +
           '<div class="ccem-profile-body">' +
           '<h5 id="member-' + idx + '">' + escapeHtml(m.name) + '</h5>' +
-          '<p class="role-line">' + escapeHtml(m.role) + ', SBS, NISER</p>' +
+          '<p class="role-line">' + escapeHtml(m.role) + ', School of Biological Sciences, NISER</p>' +
           bioHtml +
           emailHtml +
           '</div></div>';

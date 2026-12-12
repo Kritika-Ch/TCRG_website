@@ -36,7 +36,7 @@ window.LAB_PI = {
 window.LAB_PEOPLE = [
   {
     name: "Binayak Mohapatra",
-    role: "Ph.D. Scholar",
+    role: "PhD Scholar",
     email: "binayak.mohapatra@niser.ac.in",
     displayEmail: "binayak.mohapatra(at)niser.ac.in",
     photo: "",
@@ -48,7 +48,7 @@ window.LAB_PEOPLE = [
   },
   {
     name: "Tanaya Kole",
-    role: "Ph.D. Scholar",
+    role: "PhD Scholar",
     email: "tanaya.kole@niser.ac.in",
     displayEmail: "tanaya.kole(at)niser.ac.in",
     photo: "",
@@ -62,7 +62,7 @@ window.LAB_PEOPLE = [
   },
   {
     name: "A. Akhil Kumar",
-    role: "Ph.D. Scholar",
+    role: "PhD Scholar",
     email: "aakhil.kumar@niser.ac.in",
     displayEmail: "aakhil.kumar(at)niser.ac.in",
     photo: "",
@@ -72,7 +72,7 @@ window.LAB_PEOPLE = [
   },
   {
     name: "Soumya Mazumdar",
-    role: "Ph.D. Scholar",
+    role: "PhD Scholar",
     email: "soumya.mazumdar@niser.ac.in",
     displayEmail: "soumya.mazumdar(at)niser.ac.in",
     photo: "",
@@ -115,7 +115,7 @@ window.LAB_PEOPLE = [
 window.LAB_ALUMNI = [
   {
     name: "Nikitha M. Kumaran",
-    role: "Former Lab Member, SBS, NISER",
+    role: "Former Lab Member, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -126,7 +126,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Sumedha Malepati",
-    role: "Former Lab Member, SBS, NISER",
+    role: "Former Lab Member, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -137,7 +137,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Shivanshi Gupta",
-    role: "Former Lab Member, SBS, NISER",
+    role: "Former Lab Member, School of Biological Sciences, NISER",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -163,7 +163,7 @@ window.LAB_ALUMNI = [
     period: "",
     detailPeriod: "",
     currentPosition: "Former Ph.D. Researcher, School of Biological Sciences, NISER Bhubaneswar",
-    email: "Aranydeep.gayen@niser.ac.in",
+    email: "aranydeep.gayen@niser.ac.in",
     photo: "",
     bio: "Studied eIF2β zinc-binding domain interactions with eIF2γ and Met-tRNA[sub]i[/sub][sup]Met[/sup] recruitment in the Translational Control Research Group, NISER Bhubaneswar ([i]Biosci. Rep.[/i] 2024; [i]FEBS Lett.[/i] 2026).",
     quote: ""
@@ -240,7 +240,7 @@ window.LAB_ALUMNI = [
     period: "2014–2016",
     detailPeriod: "joined August 2014",
     currentPosition: "Ph.D. Scholar, LMU Munich, Germany",
-    email: "Vivek.sahoo@med.uni-muenchen.de",
+    email: "vivek.sahoo@med.uni-muenchen.de",
     photo: "assets/images/vivek.jpg",
     bio: "From Bhubaneswar, Vivek joined the lab in August 2014 to investigate cooperative tRNA binding and GTPase activity of eIF2γ and eIF2β. He subsequently pursued doctoral research at the Neuro-molecular Biology Unit, Clinic for Psychiatry and Psychotherapy, LMU Munich, Germany.",
     quote: ""
