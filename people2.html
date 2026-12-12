@@ -405,7 +405,7 @@
 </div>
 
 <script src="data/people.js?v=10"></script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 <script>
 (function () {
   function esc(s) {
@@ -472,12 +472,23 @@
   if (window.LAB_PEOPLE) {
     var grid = document.getElementById('pure-students-grid');
     window.LAB_PEOPLE.forEach(function (m) {
-      grid.appendChild(
-        makeCard(m, m.role + ', School of Biological Sciences, NISER', function () {
-          var bio = m.bio ? '<p>' + fmt(m.bio) + '</p>' : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
-          openModal(m, m.role + ', School of Biological Sciences, NISER', bio);
-        })
-      );
+      var card = makeCard(m, m.role + ', School of Biological Sciences, NISER', function () {
+        var bio = m.bio ? '<p>' + fmt(m.bio) + '</p>' : '<p>Member of the Translational Control Research Group at the School of Biological Sciences, NISER.</p>';
+        openModal(m, m.role + ', School of Biological Sciences, NISER', bio);
+      });
+      if (String(m.name || '').toLowerCase().indexOf('tanaya') !== -1) {
+        var wrap = document.createElement('div');
+        wrap.style.position = 'relative';
+        wrap.style.width = '100%';
+        wrap.setAttribute('data-harry-box', '1');
+        wrap.appendChild(card);
+        grid.appendChild(wrap);
+        if (window.attachHarryToBox) {
+          window.attachHarryToBox(wrap);
+        }
+      } else {
+        grid.appendChild(card);
+      }
     });
   }
 

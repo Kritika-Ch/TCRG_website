@@ -529,4 +529,242 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.requestAnimationFrame(step);
   })();
+
+  // Attach flying Harry Potter over tagged profile box elements (e.g. Tanaya Kole's box)
+  if (window.attachHarryToBox) {
+    document.querySelectorAll('[data-harry-box]').forEach(function (el) {
+      window.attachHarryToBox(el);
+    });
+  }
 });
+
+// Global helper so dynamically built grids/lists can attach the broom-flying Harry Potter cleanly
+window.attachHarryToBox = function (boxEl) {
+  if (!boxEl || boxEl.getAttribute('data-harry-attached') === '1') return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  boxEl.setAttribute('data-harry-attached', '1');
+
+  var canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.position = 'absolute';
+  canvas.style.top = '-28px';
+  canvas.style.left = '-12px';
+  canvas.style.width = 'calc(100% + 24px)';
+  canvas.style.height = '68px';
+  canvas.style.pointerEvents = 'none';
+  canvas.style.zIndex = '6';
+  boxEl.appendChild(canvas);
+
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var cw = 220;
+  var ch = 68;
+  var hovering = false;
+  boxEl.addEventListener('mouseenter', function () { hovering = true; });
+  boxEl.addEventListener('mouseleave', function () { hovering = false; });
+
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    cw = Math.max(80, Math.floor(r.width));
+    ch = Math.max(40, Math.floor(r.height));
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(boxEl);
+  }
+
+  var sparks = [];
+  var lastTime = null;
+  var elapsed = 0;
+
+  function drawHarryOnBroom(x, y, t, dir, pitch) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(pitch);
+    ctx.scale(1.08, 1.08);
+    if (dir < 0) ctx.scale(-1, 1);
+
+    // Broomstick angled gracefully in flight
+    ctx.save();
+    ctx.translate(0, -4.8);
+    ctx.rotate(-0.08);
+    ctx.strokeStyle = '#7c512c';
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-10, 0);
+    ctx.lineTo(10, 0);
+    ctx.stroke();
+    ctx.fillStyle = '#c89b4e';
+    ctx.beginPath();
+    ctx.moveTo(-9, 0);
+    ctx.lineTo(-14.6, -2.6);
+    ctx.lineTo(-13.8, 2.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Hogwarts cloak
+    ctx.fillStyle = '#222633';
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+    ctx.lineWidth = 0.55;
+    ctx.beginPath();
+    ctx.moveTo(-4.4, -4.4);
+    ctx.lineTo(4.4, -4.4);
+    ctx.lineTo(3.2, -13.8);
+    ctx.lineTo(-3.2, -13.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Gryffindor crimson & gold scarf fluttering behind
+    ctx.fillStyle = '#a3242e';
+    ctx.fillRect(-3.6, -14.7, 7.2, 2.2);
+    ctx.fillStyle = '#f2be3d';
+    ctx.fillRect(-2.4, -14.7, 1.3, 2.2);
+    ctx.fillRect(1.1, -14.7, 1.3, 2.2);
+    var scarfFlutter = Math.sin(t * 7) * 1.1;
+    ctx.fillStyle = '#a3242e';
+    ctx.beginPath();
+    ctx.moveTo(-3.6, -14.2);
+    ctx.lineTo(-9.2, -12.8 + scarfFlutter);
+    ctx.lineTo(-8.8, -10.8 + scarfFlutter);
+    ctx.lineTo(-3.4, -12.5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Raised wand arm + wooden wand + golden tip spark
+    ctx.strokeStyle = '#222633';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(2.8, -12.8);
+    ctx.lineTo(7.2, -15.2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#8b5e34';
+    ctx.lineWidth = 1.05;
+    ctx.beginPath();
+    ctx.moveTo(7.2, -15.2);
+    ctx.lineTo(11.4, -17.6);
+    ctx.stroke();
+
+    var glow = 0.65 + 0.35 * Math.sin(t * 6);
+    ctx.fillStyle = 'rgba(245, 190, 48, ' + glow.toFixed(2) + ')';
+    ctx.beginPath();
+    ctx.arc(11.4, -17.6, 2.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair silhouette + face + tousled bangs + lightning scar + round glasses
+    ctx.fillStyle = '#3f2b22';
+    ctx.beginPath();
+    ctx.arc(-0.2, -18.6, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f5d6c1';
+    ctx.beginPath();
+    ctx.arc(0.2, -17.6, 3.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#3f2b22';
+    ctx.beginPath();
+    ctx.moveTo(-3.8, -18.0);
+    ctx.lineTo(-4.3, -20.6);
+    ctx.lineTo(-2.5, -21.3);
+    ctx.lineTo(-1.7, -23.0);
+    ctx.lineTo(0.3, -21.6);
+    ctx.lineTo(2.0, -22.8);
+    ctx.lineTo(3.7, -20.6);
+    ctx.lineTo(3.9, -18.3);
+    ctx.lineTo(2.5, -19.0);
+    ctx.lineTo(1.2, -18.1);
+    ctx.lineTo(0.2, -19.1);
+    ctx.lineTo(-1.2, -18.0);
+    ctx.lineTo(-2.3, -18.9);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#d93848';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(0.4, -19.5); ctx.lineTo(1.0, -18.9); ctx.lineTo(0.5, -18.4);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#111111';
+    ctx.fillStyle = 'rgba(210, 240, 255, 0.35)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(-0.7, -17.2, 1.1, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(1.7, -17.2, 1.1, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0.4, -17.2); ctx.lineTo(0.6, -17.2);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function loop(now) {
+    if (lastTime === null) lastTime = now;
+    var dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+
+    if (!document.hidden) {
+      elapsed += dt;
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Gentle left-to-right swooping arc across the top of the box
+      var speed = hovering ? 1.15 : 0.78;
+      var phase = elapsed * speed;
+      var margin = 24;
+      var midX = cw * 0.5;
+      var ampX = Math.max(20, midX - margin);
+      var x = midX + ampX * Math.sin(phase);
+      var vx = ampX * speed * Math.cos(phase);
+      var dir = vx >= 0 ? 1 : -1;
+      var baseFlyY = hovering ? 24 : 33;
+      var y = baseFlyY + Math.sin(phase * 2.0) * 5.5;
+      var pitch = (hovering ? 0.04 : 0.06) * Math.sin(phase * 2.0) * dir;
+
+      if (Math.random() < (hovering ? 0.45 : 0.25)) {
+        sparks.push({
+          x: x - dir * 10,
+          y: y - 5 + (Math.random() - 0.5) * 4,
+          vx: -dir * (10 + Math.random() * 14),
+          vy: (Math.random() - 0.5) * 8,
+          life: 0,
+          maxLife: 0.55
+        });
+      }
+
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var sp = sparks[i];
+        sp.life += dt;
+        if (sp.life >= sp.maxLife) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        var p = sp.life / sp.maxLife;
+        ctx.save();
+        ctx.globalAlpha = 0.85 * (1 - p);
+        ctx.fillStyle = p < 0.5 ? '#f5be30' : '#a3242e';
+        ctx.beginPath();
+        ctx.arc(sp.x + sp.vx * sp.life, sp.y + sp.vy * sp.life, 1.5 * (1 - p * 0.4), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawHarryOnBroom(x, y, elapsed, dir, pitch);
+    }
+    window.requestAnimationFrame(loop);
+  }
+
+  window.requestAnimationFrame(loop);
+};

@@ -168,8 +168,9 @@
         var emailHtml = m.email
           ? '<p>Email: <a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + '</a></p>'
           : '';
+        var isTanaya = String(m.name || '').toLowerCase().indexOf('tanaya') !== -1;
         return '<div class="ccem-profile-row">' +
-          '<div class="ccem-profile-photo">' + photo + '</div>' +
+          '<div class="ccem-profile-photo"' + (isTanaya ? ' style="position: relative;" data-harry-box="1"' : '') + '>' + photo + '</div>' +
           '<div class="ccem-profile-body">' +
           '<h5 id="member-' + idx + '">' + escapeHtml(m.name) + '</h5>' +
           '<p class="role-line">' + escapeHtml(m.role) + ', School of Biological Sciences, NISER</p>' +
