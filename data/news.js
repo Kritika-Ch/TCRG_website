@@ -21,6 +21,10 @@ window.LAB_NEWS = [
     ]
   },
   {
+    date: "Nov 3, 2026",
+    text: "Soumya successfully delivered his State-of-the-Art (SoA) seminar at the School of Biological Sciences, NISER Bhubaneswar."
+  },
+  {
     date: "Oct 16, 2026",
     text: "Translational Control Research Group celebrated together with a lab outing at Chili's.",
     photo: "assets/images/lab_outing_onOct16-2.jpeg"
