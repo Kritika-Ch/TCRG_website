@@ -13,6 +13,14 @@
 
 window.LAB_NEWS = [
   {
+    date: "Dec 2026",
+    text: "TCRG celebrated its December 2026 Christmas potluck party and Secret Santa gift exchange.",
+    photos: [
+      "assets/images/secret-santa26.jpeg",
+      "assets/images/secret-santa26-2.jpeg"
+    ]
+  },
+  {
     date: "Oct 16, 2026",
     text: "Translational Control Research Group celebrated together with a lab outing at Chili's.",
     photo: "assets/images/lab_outing_onOct16-2.jpeg"
@@ -31,6 +39,21 @@ window.LAB_NEWS = [
     ]
   },
   {
+    date: "Summer 2026",
+    text: "Lab outing with the 2026 summer interns at Yeti: The Himalayan Kitchen, Bhubaneswar.",
+    photo: "assets/images/yeti-intern.jpeg"
+  },
+  {
+    date: "2026",
+    text: "Lab outing and farewell party for Nikitha and Sumedha (former M.Sc. students) and Archana (former short-term project student) at Zingiber Forest Park, Bhubaneswar.",
+    photo: "assets/images/farewell_NSA.jpeg"
+  },
+  {
+    date: "Apr 2026",
+    text: "TCRG members attended the 13th RNA India Meeting (RIM 2026) at the Indian Institute of Science (IISc), Bengaluru.",
+    photo: "assets/images/rna-india-meet.jpeg"
+  },
+  {
     date: "2026",
     text: "Binayak's study showing that high-affinity Met-tRNA[sub]i[/sub][sup]Met[/sup] interaction with the eIF2γ subunit rescues defective eIF2β[sup]S264Y[/sup]:eIF2γ ternary complex assembly is accepted in [i]FEBS Letters[/i]."
   },
@@ -45,6 +68,21 @@ window.LAB_NEWS = [
     text: "Our methodological chapter with Charles Antony and Tanaya Kole on suppressor mutation screening to study RNA-protein interactions in translation initiation is published in [i]Methods in Enzymology[/i].",
     linkText: "View chapter",
     linkUrl: "https://doi.org/10.1016/bs.mie.2026.06.009"
+  },
+  {
+    date: "Dec 2025",
+    text: "TCRG held its December 2025 Christmas potluck party and Secret Santa event, featuring a special cameo appearance by alumnus Dr. Anup Kumar Ram, who hosted the party.",
+    photo: "assets/images/secret-santa25.jpeg"
+  },
+  {
+    date: "Nov 15, 2025",
+    text: "TCRG attended the 8th QUAD (Quarterly Union for Academic Discourse) meeting at the Institute of Life Sciences (ILS), Bhubaneswar.",
+    photo: "assets/images/quad8.jpeg"
+  },
+  {
+    date: "Oct 2025",
+    text: "TCRG ran a food stall during Diwali 2025 celebrations at NISER, serving a delightful spread ranging from nachos and salsa to panko-crusted prawns, Oreo cupcakes, and cold coffee.",
+    photo: "assets/images/diwali-25.jpeg"
   },
   {
     date: "2025",
