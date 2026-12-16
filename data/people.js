@@ -117,7 +117,7 @@ window.LAB_PEOPLE = [
 window.LAB_ALUMNI = [
   {
     name: "Nikitha M. Kumaran",
-    role: "M.Sc. Student, School of Biological Sciences, NISER",
+    role: "M.Sc. Student",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -128,7 +128,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Sumedha Malepati",
-    role: "M.Sc. Student, School of Biological Sciences, NISER",
+    role: "M.Sc. Student",
     period: "",
     detailPeriod: "",
     currentPosition: "",
@@ -139,7 +139,7 @@ window.LAB_ALUMNI = [
   },
   {
     name: "Shivanshi Gupta",
-    role: "M.Sc. Student, School of Biological Sciences, NISER",
+    role: "M.Sc. Student",
     period: "",
     detailPeriod: "",
     currentPosition: "",
