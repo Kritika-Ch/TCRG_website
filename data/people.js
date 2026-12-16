@@ -101,7 +101,7 @@ window.LAB_PEOPLE = [
     selectedPapers: []
   },
   {
-    name: "Kritika Chauhan",
+    name: "Kritika",
     role: "M.Sc. Student",
     email: "kritika.chauhan@niser.ac.in",
     displayEmail: "kritika.chauhan(at)niser.ac.in",
