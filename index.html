@@ -75,48 +75,8 @@
       </p>
 
       <div class="about-gallery">
-        <div class="about-photo-frame" id="aboutSlideshow">
-          <div class="about-slide active" data-caption="Christmas potluck &amp; Secret Santa exchange (Dec 2026)">
-            <img src="assets/images/secret-santa26.jpeg" alt="TCRG Christmas potluck and Secret Santa 2026" style="object-position: center 35%;">
-          </div>
-          <div class="about-slide" data-caption="Group outing at Chili's (October 16, 2026)">
-            <img src="assets/images/lab_outing_onOct16-2.jpeg" alt="Translational Control Research Group outing at Chili's">
-          </div>
-          <div class="about-slide" data-caption="Binayak's birthday celebration in the lab (Oct 13, 2026)">
-            <img src="assets/images/binayak_bday-2.jpeg" alt="Lab celebration for Binayak's birthday">
-          </div>
-          <div class="about-slide" data-caption="Binayak's Ph.D. pre-synopsis seminar at SBS, NISER">
-            <img src="assets/images/binayak_pre-synopsis.jpeg" alt="Binayak Mohapatra PhD pre-synopsis seminar" style="object-position: center 40%;">
-          </div>
-          <div class="about-slide" data-caption="Lab outing with 2026 summer interns at Yeti, Bhubaneswar">
-            <img src="assets/images/yeti-intern.jpeg" alt="Lab outing with 2026 summer interns at Yeti: The Himalayan Kitchen" style="object-position: center 75%;">
-          </div>
-          <div class="about-slide" data-caption="Farewell outing for Nikitha, Sumedha &amp; Archana">
-            <img src="assets/images/farewell_NSA.jpeg" alt="Farewell party for Nikitha, Sumedha and Archana at Zingiber Forest Park" style="object-position: center 35%;">
-          </div>
-          <div class="about-slide" data-caption="TCRG at 13th RNA India Meeting (RIM 2026), IISc Bengaluru">
-            <img src="assets/images/rna-india-meet.jpeg" alt="TCRG members at the 13th RNA India Meeting at IISc Bengaluru" style="object-position: center 40%;">
-          </div>
-          <div class="about-slide" data-caption="Christmas potluck &amp; Secret Santa hosted by Dr. Anup (Dec 2025)">
-            <img src="assets/images/secret-santa25.jpeg" alt="TCRG Christmas potluck and Secret Santa 2025 hosted by Dr. Anup Kumar Ram" style="object-position: center 25%;">
-          </div>
-          <div class="about-slide" data-caption="TCRG at the 8th QUAD meeting, ILS Bhubaneswar (Nov 2025)">
-            <img src="assets/images/quad8.jpeg" alt="TCRG at the 8th QUAD meeting at ILS Bhubaneswar" style="object-position: center 30%;">
-          </div>
-          <div class="about-slide" data-caption="TCRG Diwali 2025 food stall celebrations at NISER">
-            <img src="assets/images/diwali-25.jpeg" alt="TCRG Diwali 2025 food stall at NISER" style="object-position: center 35%;">
-          </div>
-          <div class="about-slide contain-mode" data-caption="Genetic phenotypes (Gcn-, Gcd-, Sui-) of the 48S complex">
-            <img src="assets/images/phenotypes-model.png" alt="Translation initiation genetic phenotypes">
-          </div>
-
-          <button type="button" class="about-arrow about-prev" id="aboutPrev" aria-label="Previous image">&#8249;</button>
-          <button type="button" class="about-arrow about-next" id="aboutNext" aria-label="Next image">&#8250;</button>
-        </div>
-
-        <div class="about-caption-bar">
-          <p class="about-photo-caption" id="aboutPhotoCaption">Christmas potluck &amp; Secret Santa exchange (Dec 2026)</p>
-          <div class="about-dots" id="aboutDots" aria-label="Slideshow navigation"></div>
+        <div class="about-photo-frame">
+          <img src="assets/images/lab_outing_onOct16-2.jpeg" alt="Translational Control Research Group outing at Chili's">
         </div>
       </div>
     </div>
@@ -228,86 +188,6 @@
     document.querySelectorAll('.fade-in').forEach(function (el) {
       observer.observe(el);
     });
-
-    // About section auto-advancing slideshow
-    var slides = document.querySelectorAll('#aboutSlideshow .about-slide');
-    var captionEl = document.getElementById('aboutPhotoCaption');
-    var dotsWrap = document.getElementById('aboutDots');
-    var prevBtn = document.getElementById('aboutPrev');
-    var nextBtn = document.getElementById('aboutNext');
-    if (slides.length > 0) {
-      var currentSlide = 0;
-      var slideTimer = null;
-
-      slides.forEach(function (_, idx) {
-        if (!dotsWrap) return;
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'about-dot' + (idx === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Slide ' + (idx + 1));
-        dot.addEventListener('click', function () {
-          goToSlide(idx);
-          restartTimer();
-        });
-        dotsWrap.appendChild(dot);
-      });
-
-      function goToSlide(idx) {
-        slides[currentSlide].classList.remove('active');
-        if (dotsWrap && dotsWrap.children[currentSlide]) {
-          dotsWrap.children[currentSlide].classList.remove('active');
-        }
-        currentSlide = (idx + slides.length) % slides.length;
-        slides[currentSlide].classList.add('active');
-        if (dotsWrap && dotsWrap.children[currentSlide]) {
-          dotsWrap.children[currentSlide].classList.add('active');
-        }
-        if (captionEl) {
-          captionEl.textContent = slides[currentSlide].getAttribute('data-caption') || '';
-        }
-      }
-
-      function restartTimer() {
-        clearInterval(slideTimer);
-        slideTimer = setInterval(function () {
-          goToSlide(currentSlide + 1);
-        }, 4500);
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-          goToSlide(currentSlide - 1);
-          restartTimer();
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-          goToSlide(currentSlide + 1);
-          restartTimer();
-        });
-      }
-
-      var slideshowFrame = document.getElementById('aboutSlideshow');
-      if (slideshowFrame) {
-        var touchStartX = null;
-        slideshowFrame.addEventListener('touchstart', function (e) {
-          if (e.touches && e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-          }
-        }, { passive: true });
-        slideshowFrame.addEventListener('touchend', function (e) {
-          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          touchStartX = null;
-          if (Math.abs(dx) > 36) {
-            goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
-            restartTimer();
-          }
-        }, { passive: true });
-      }
-
-      restartTimer();
-    }
 
     var composeForm = document.getElementById('contactComposeForm');
     if (composeForm) {
